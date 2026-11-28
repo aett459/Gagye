@@ -99,7 +99,8 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 :focus-visible{outline:2px solid var(--pt);outline-offset:2px}
 .tabs{position:fixed;left:0;right:0;bottom:0;max-width:548px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
 .tab{background:none;border:0;color:var(--sub);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;padding:4px 0}
-.tab i{font-style:normal;font-size:20px;line-height:24px}
+.tab i{font-style:normal;display:block;width:24px;height:24px}
+.tab i svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tab.on{color:var(--pt);font-weight:700}
 .quick{bottom:calc(76px + env(safe-area-inset-bottom,0px));padding-bottom:10px}
 body:not([data-view="home"]) .qin{display:none}
@@ -137,7 +138,7 @@ body:not([data-view="home"]) .quick{display:none}
 #adlg .menu{gap:10px}
 #adlg .menu button,#adlg .go button{padding:8px 12px;font-size:15px;border-radius:10px;text-align:center}
 #adlg .msg{text-align:center;font-size:15px;font-weight:500;padding:10px 0 12px}
-.sc{background:color-mix(in srgb,var(--ink) 5%,var(--surface));border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.sc{background:var(--surface);border-radius:18px;padding:14px 16px;margin-bottom:12px}
 .tg{display:grid;grid-template-columns:1fr 1fr;background:color-mix(in srgb,var(--ink) 6%,var(--surface));border-radius:16px;padding:4px;margin-bottom:18px}
 .tg button{border:0;background:none;font:inherit;font-size:14px;color:var(--sub);padding:9px 0;border-radius:13px;cursor:pointer}
 .tg button.on{background:var(--surface);color:#3182f6;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
@@ -145,13 +146,14 @@ body:not([data-view="home"]) .quick{display:none}
 .lg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--sub);margin-top:10px}
 .lg i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
 .cr{display:flex;align-items:center;gap:12px;padding:10px 0}
+#ana .cr{max-width:340px;margin-left:auto;margin-right:auto}
 .ci{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex:none}
 .cn{flex:1;min-width:0}.cn b{display:block;font-size:15px;font-weight:500}.cn span{font-size:12px;color:var(--sub)}
 .cv{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
 .addac{width:100%;border:0;border-radius:16px;padding:14px;font:inherit;font-weight:700;background:var(--surface);color:var(--pt);cursor:pointer;margin-top:4px}
 .cr[data-ac]{cursor:pointer}
 .nw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.nw>div{background:var(--surface);border-radius:14px;padding:10px 12px}
+.nw>div{background:var(--bg);border-radius:14px;padding:10px 12px}
 .nw b{display:block;font-size:16px;margin-top:2px}
 [hidden]{display:none!important}
 
@@ -206,6 +208,7 @@ body:not([data-view="home"]) .quick{display:none}
 #assetView{max-width:340px;margin:0 auto}
 #assetView .cr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;column-gap:12px;align-items:center;background:var(--surface);border-radius:18px;padding:12px 16px;margin-bottom:8px}
 #assetView .cr .cv{white-space:nowrap}
+#assetView .cn b .xnw{display:inline;font-weight:400;margin-left:6px}
 #v-etc{max-width:340px;margin:0 auto}
 #subBody{max-width:340px;margin:0 auto}
 #cdlg{padding:22px 18px 18px;margin-top:110px}
@@ -249,13 +252,13 @@ body:not([data-view="home"]) .quick{display:none}
   <div id="assetView"></div>
 </section>
 <section id="v-etc" hidden>
-  <div class="sh">가계부</div>
-  <div class="sl"><div class="sr" data-sub="rep"><span class="n">반복관리</span><span class="chev">›</span></div></div>
-  <div class="sh">분류/자산</div>
+  <div class="sh">설정</div>
   <div class="sl">
-    <div class="sr" data-sub="inc"><span class="n">수입분류 관리</span><span class="chev">›</span></div>
-    <div class="sr" data-sub="exp"><span class="n">지출분류 관리</span><span class="chev">›</span></div>
-    <div class="sr" data-sub="acc"><span class="n">자산설정</span><span class="chev">›</span></div>
+    <div class="sr" data-sub="acc"><span class="n">자산 설정</span><span class="chev">›</span></div>
+    <div class="sr" data-sub="debt"><span class="n">부채 설정</span><span class="chev">›</span></div>
+    <div class="sr" data-sub="inc"><span class="n">수입 분류</span><span class="chev">›</span></div>
+    <div class="sr" data-sub="exp"><span class="n">지출 분류</span><span class="chev">›</span></div>
+    <div class="sr" data-sub="rep"><span class="n">반복</span><span class="chev">›</span></div>
   </div>
 </section>
 
@@ -267,7 +270,7 @@ body:not([data-view="home"]) .quick{display:none}
 
 <div class="quick"><div class="qin"><input id="q" placeholder="오늘 커피 4500원" enterkeyhint="send"><button id="qs" aria-label="바로 추가">↑</button></div><button class="plus" id="open" aria-label="자세히 추가">+</button></div>
 
-<nav class="tabs"><button class="tab" data-go="home"><i>⌂</i>홈</button><button class="tab" data-go="list"><i>☰</i>내역</button><button class="tab" data-go="ana"><i>▥</i>통계</button><button class="tab" data-go="asset"><i>◎</i>자산</button><button class="tab" data-go="etc"><i>⋯</i>기타</button></nav>
+<nav class="tabs"><button class="tab" data-go="home"><i><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></i>홈</button><button class="tab" data-go="list"><i><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></i>내역</button><button class="tab" data-go="ana"><i><svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="8" width="4" height="12" rx="1"/></svg></i>통계</button><button class="tab" data-go="asset"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/></svg></i>자산</button><button class="tab" data-go="etc"><i><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></i>기타</button></nav>
 
 <dialog id="dlg" data-p="pad">
   <div class="eh"><button class="back" id="cancel" type="button" aria-label="닫기"><svg width="13" height="24" viewBox="0 0 13 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L2 12l9 10"/></svg></button><b id="ttl">지출</b><button id="save" type="button">저장</button></div>
@@ -414,7 +417,7 @@ function extra(by,exp,inc){
     var h='<div class="sc" style="padding:18px 20px"><div class="cap">순자산</div><div class="amt'+(nw<0?" neg":"")+'" style="font-size:30px;margin-top:2px;text-align:right">'+sg(nw)+'</div><div class="nw"><div><span class="cap">자산</span><b class="inc">'+won(tA)+'</b></div><div><span class="cap">부채</span><b class="neg">'+won(tD)+'</b></div></div></div>';
     [0,1].forEach(function(d){
       var L=acc.filter(function(a){return!!atOf(a.t).d===!!d}).sort(function(a,b){return AT.indexOf(atOf(a.t))-AT.indexOf(atOf(b.t))});
-      h+='<div class="stt" style="margin-top:18px">'+(d?"부채":"자산")+'</div>'+(L.length?L.map(function(a){var T=atOf(a.t);return '<div class="cr" data-ac="'+a.id+'"><span class="ci" style="background:'+T.c+'">'+T.i+'</span><div class="cn"><b>'+esc(a.n)+'</b>'+(inNW(a)?"":"<span>순자산 제외</span>")+'</div><b class="cv'+(d?" neg":"")+'">'+(d?"−":"")+won(balOf(a))+'</b></div>'}).join(""):'<div class="hint">등록된 '+(d?"부채가":"자산이")+' 없어요.</div>');
+      h+='<div class="stt" style="margin-top:18px">'+(d?"부채":"자산")+'</div>'+(L.length?L.map(function(a){var T=atOf(a.t);return '<div class="cr" data-ac="'+a.id+'"><span class="ci" style="background:'+T.c+'">'+T.i+'</span><div class="cn"><b>'+esc(a.n)+(inNW(a)?"":'<span class="xnw">순자산 제외</span>')+'</b></div><b class="cv'+(d?" neg":"")+'">'+(d?"−":"")+won(balOf(a))+'</b></div>'}).join(""):'<div class="hint">등록된 '+(d?"부채가":"자산이")+' 없어요.</div>');
     });
     $("assetView").innerHTML=h;
   }
@@ -427,7 +430,7 @@ function balOf(a){return a.b+eff(a.id)}
 function fillAcSel(v){$("acSel").innerHTML='<option value="0">선택 안 함</option>'+acc.map(function(a){return '<option value="'+a.id+'">'+esc(a.n)+'</option>'}).join("");$("acSel").value=String(v||0);if($("acSel").value!==String(v||0))$("acSel").value="0"}
 function netW(){return acc.reduce(function(s,a){return s+(inNW(a)?(atOf(a.t).d?-balOf(a):balOf(a)):0)},0)}
 function saveAcc(){sv(ACC,JSON.stringify(acc));render();if($("dlg").open){var l=acc[acc.length-1];lastAc=l?l.id:0;fillAcSel(lastAc);sync()}}
-function openAc(a){editAc=a?a.id:null;$("acType").innerHTML=AT.map(function(x){return '<option value="'+x.k+'">'+x.n+'</option>'}).join("");$("acName").value=a?a.n:"";$("acType").value=a?atOf(a.t).k:"bank";$("acNw").value=a&&a.nw===false?"0":"1";$("acBal").value=a?balOf(a).toLocaleString("ko-KR"):"";$("acDel").hidden=!a;$("acdlg").showModal()}
+function openAc(a,kd){kd=a?(atOf(a.t).d?1:0):(kd?1:0);editAc=a?a.id:null;$("acType").innerHTML=AT.filter(function(x){return x.d===kd}).map(function(x){return '<option value="'+x.k+'">'+x.n+'</option>'}).join("");$("acName").value=a?a.n:"";$("acType").value=a?atOf(a.t).k:(kd?"debt":"bank");$("acNw").value=a&&a.nw===false?"0":"1";$("acBal").value=a?balOf(a).toLocaleString("ko-KR"):"";$("acDel").hidden=!a;$("acdlg").showModal()}
 $("acBal").addEventListener("input",function(){var v=this.value.replace(/[^0-9]/g,"").slice(0,12);this.value=v?Number(v).toLocaleString("ko-KR"):""});
 $("acCancel").onclick=function(){$("acdlg").close()};
 $("acSave").onclick=function(){var n=$("acName").value.trim(),b=parseInt($("acBal").value.replace(/,/g,""),10)||0;if(!n){uAlert("이름을 입력해 주세요.");return}var o={id:editAc||Date.now(),n:n,t:$("acType").value,b:b,nw:$("acNw").value!=="0"};if(editAc){var old=acc.filter(function(x){return x.id===editAc})[0],e0=0;acc=acc.map(function(x){return x.id===editAc?o:x});e0=eff(editAc);o.b=b-e0}if(editAc)acc=acc.map(function(x){return x.id===editAc?o:x});else acc.push(o);$("acdlg").close();saveAcc()};
@@ -536,7 +539,7 @@ $("aNo").onclick=function(){$("adlg").close()};
 $("aYes").onclick=function(){$("adlg").close();if(!lpId)return;tx=tx.filter(function(x){return String(x.id)!==lpId});persist();render()};
 $("aEdit").onclick=function(){$("adlg").close();var t=tx.filter(function(x){return String(x.id)===lpId})[0];if(t)startEdit(t)};
 
-var sub="inc",delM=false,ordM=false,eIdx=null,SUBT={inc:"수입분류 관리",exp:"지출분류 관리",acc:"자산설정",rep:"반복관리"};
+var sub="inc",delM=false,ordM=false,eIdx=null,SUBT={acc:"자산 설정",debt:"부채 설정",inc:"수입 분류",exp:"지출 분류",rep:"반복"};
 function saveCats(){sv(CK,JSON.stringify({c:CATS,l:COL}))}
 function saveRep(){sv(RK,JSON.stringify(rep))}
 function fixCat(c,inc){var L=CATS[inc?"income":"expense"];return L.indexOf(c)>-1?c:L[L.length-1]}
@@ -545,23 +548,23 @@ function renderSub(){
   $("subT").textContent=SUBT[sub];$("subEd").style.color=delM?"var(--pt)":"";$("subOr").style.color=ordM?"var(--pt)":"";
   var h="";
   if(sub==="inc"||sub==="exp"){h='<div class="sl" style="margin-top:12px">'+CATS[sub==="inc"?"income":"expense"].map(function(c,i){return '<div class="sr" data-si="'+i+'"><span class="n">'+esc(c)+'</span>'+rowEnd()+'</div>'}).join("")+'</div>'}
-  else if(sub==="acc"){AT.forEach(function(T){var L=acc.filter(function(a){return atOf(a.t).k===T.k});if(L.length)h+='<div class="sh">'+T.n+'</div><div class="sl">'+L.map(function(a){return '<div class="sr" data-si="'+a.id+'"><span class="n">'+esc(a.n)+'</span>'+rowEnd()+'</div>'}).join("")+'</div>'});if(!h)h='<div class="empty">등록된 자산이 없어요.<br>오른쪽 위 ＋로 추가해 보세요.</div>'}
+  else if(sub==="acc"||sub==="debt"){var dd0=sub==="debt"?1:0;AT.filter(function(T){return T.d===dd0}).forEach(function(T){var L=acc.filter(function(a){return atOf(a.t).k===T.k});if(L.length)h+='<div class="sh">'+T.n+'</div><div class="sl">'+L.map(function(a){return '<div class="sr" data-si="'+a.id+'"><span class="n">'+esc(a.n)+'</span>'+rowEnd()+'</div>'}).join("")+'</div>'});if(!h)h='<div class="empty">등록된 '+(dd0?"부채가":"자산이")+' 없어요.<br>오른쪽 위 ＋로 추가해 보세요.</div>'}
   else h=rep.length?'<div class="sl" style="margin-top:12px">'+rep.map(function(r){var i=r.type==="income";return '<div class="sr" data-si="'+r.id+'"><span class="n">'+esc(r.memo||r.cat)+'<small>매월 '+r.day+'일 · '+(i?"수입":"지출")+' · '+esc(r.cat)+'</small></span><span class="v '+(i?"inc":"neg")+'">'+(i?"+":"−")+won(r.amount)+'</span>'+(delM||ordM?rowEnd():"")+'</div>'}).join("")+'</div>':'<div class="empty">등록된 반복 항목이 없어요.<br>오른쪽 위 ＋로 추가해 보세요.</div>';
   $("subBody").innerHTML=h}
 $("subEd").onclick=function(){delM=!delM;ordM=false;renderSub()};
 $("subOr").onclick=function(){ordM=!ordM;delM=false;renderSub()};
 function moveSub(k,dd){var i,j;
-  if(sub==="acc"){var id=+k,a=acc.filter(function(x){return x.id===id})[0],t=atOf(a.t).k,ix=[];acc.forEach(function(x,n){if(atOf(x.t).k===t)ix.push(n)});var p=ix.indexOf(acc.indexOf(a)),q=p+dd;if(q<0||q>=ix.length)return;i=ix[p];j=ix[q];var z=acc[i];acc[i]=acc[j];acc[j]=z;saveAcc();return}
+  if(sub==="acc"||sub==="debt"){var id=+k,a=acc.filter(function(x){return x.id===id})[0],t=atOf(a.t).k,ix=[];acc.forEach(function(x,n){if(atOf(x.t).k===t)ix.push(n)});var p=ix.indexOf(acc.indexOf(a)),q=p+dd;if(q<0||q>=ix.length)return;i=ix[p];j=ix[q];var z=acc[i];acc[i]=acc[j];acc[j]=z;saveAcc();return}
   if(sub==="rep"){i=rep.findIndex(function(r){return String(r.id)===k});j=i+dd;if(i<0||j<0||j>=rep.length)return;var y=rep[i];rep[i]=rep[j];rep[j]=y;saveRep();render();return}
   var A=CATS[sub==="inc"?"income":"expense"];i=+k;j=i+dd;if(j<0||j>=A.length)return;var w=A[i];A[i]=A[j];A[j]=w;saveCats();render()}
 $("subAdd").onclick=function(){editSub(null)};
 $("subBody").addEventListener("click",function(e){var r=e.target.closest(".sr");if(!r)return;var k=r.getAttribute("data-si");var m=e.target.closest(".mv button");if(m){moveSub(k,m.classList.contains("up")?-1:1);return}if(e.target.closest(".dx"))delSub(k);else if(!delM&&!ordM)editSub(k)});
 function editSub(k){
-  if(sub==="acc"){openAc(acc.filter(function(a){return String(a.id)===k})[0]||null);return}
+  if(sub==="acc"||sub==="debt"){openAc(acc.filter(function(a){return String(a.id)===k})[0]||null,sub==="debt"?1:0);return}
   if(sub==="rep"){openRep(k===null?null:rep.filter(function(r){return String(r.id)===k})[0]);return}
   eIdx=k===null?null:+k;$("cName").value=eIdx===null?"":CATS[sub==="inc"?"income":"expense"][eIdx];$("cdlg").showModal()}
 function delSub(k){
-  if(sub==="acc"){var id=+k;uConfirm("이 자산을 삭제할까요?",function(){tx.forEach(function(t){if(t.acc===id)t.acc=0});persist();acc=acc.filter(function(x){return x.id!==id});saveAcc()});return}
+  if(sub==="acc"||sub==="debt"){var id=+k;uConfirm(sub==="debt"?"이 부채를 삭제할까요?":"이 자산을 삭제할까요?",function(){tx.forEach(function(t){if(t.acc===id)t.acc=0});persist();acc=acc.filter(function(x){return x.id!==id});saveAcc()});return}
   if(sub==="rep"){uConfirm("이 반복 항목을 삭제할까요?",function(){rep=rep.filter(function(r){return String(r.id)!==k});saveRep();render()});return}
   var L=CATS[sub==="inc"?"income":"expense"];if(L.length<2){uAlert("분류는 최소 1개 필요해요.");return}
   uConfirm("'"+L[+k]+"' 분류를 삭제할까요? 기존 내역은 그대로 남아요.",function(){L.splice(+k,1);saveCats();render()})}
