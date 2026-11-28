@@ -132,6 +132,7 @@ body:not([data-view="home"]) .quick{display:none}
 .lt{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .la{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lr .x{background:none;border:0;color:var(--sub);font-size:16px;cursor:pointer;padding:2px 6px}
+#adlg,#adlg *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #adlg{width:180px;margin:35vh auto auto;padding:8px;border-radius:18px}
 #adlg .menu{gap:10px}
 #adlg .menu button,#adlg .go button{padding:8px 12px;font-size:15px;border-radius:10px;text-align:center}
@@ -224,8 +225,9 @@ body:not([data-view="home"]) .quick{display:none}
     <div class="pill"><button data-go="list" aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button id="more" aria-label="더보기">⋯</button></div>
   </div>
   <div class="card row nav" data-go="asset"><i class="ic" style="background:none;color:var(--ink);font-size:20px;font-weight:700">₩</i><span id="alab" style="flex:none;text-align:center;font-size:18px;font-weight:700">자산</span><b class="amt" id="asset" style="font-size:19px;margin-left:auto"></b></div>
-  <div class="card row"><i class="ic" style="background:none;color:var(--inc);font-size:24px;font-weight:700">＋</i><span id="lin" style="flex:none"></span><b class="inc" id="si" style="margin-left:auto"></b></div>
-  <div class="card row"><i class="ic" style="background:none;color:var(--red);font-size:24px;font-weight:700">−</i><span id="lex" style="flex:none"></span><b class="neg" id="se" style="margin-left:auto"></b></div>
+  <div class="card row"><i class="ic" style="background:none;color:var(--inc)"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v14M2 9h14"/></svg></i><span id="lin" style="flex:none"></span><b class="inc" id="si" style="margin-left:auto"></b></div>
+  <div class="card row"><i class="ic" style="background:none;color:var(--red)"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h14"/></svg></i><span id="lex" style="flex:none"></span><b class="neg" id="se" style="margin-left:auto"></b></div>
+  <div class="card row"><i class="ic" style="background:none;color:color-mix(in srgb,var(--ink) 78%,var(--surface))"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="7.2"/><path d="M9 5v4.2l2.8 1.8"/></svg></i><span id="lpe" style="flex:none"></span><b class="neg" id="spe" style="margin-left:auto"></b></div>
   <div class="card nav" data-go="list"><div class="rowb"><span class="row" style="padding:0"><i class="ic" style="background:none;color:var(--ink);font-size:20px;font-weight:700">⇄</i><span>거래 내역</span></span><span class="chev">›</span></div><div id="recent"></div></div>
   
   
@@ -346,7 +348,7 @@ function render(){
   m.forEach(function(t){var o=dm[t.date]||(dm[t.date]={i:0,e:0});
     if(t.type==="income"){inc+=t.amount;o.i+=t.amount}else{exp+=t.amount;o.e+=t.amount;by[t.cat]=(by[t.cat]||0)+t.amount}});
   var all=tx.reduce(function(s,t){return s+(t.type==="income"?t.amount:-t.amount)},open0);
-  $("se").textContent=won(exp);$("si").textContent=won(inc);$("lin").textContent=(mo+1)+"월 수입";$("lex").textContent=(mo+1)+"월 지출";var lw=$("lin").offsetWidth;if(lw)$("alab").style.width=lw+"px";
+  $("se").textContent=won(exp);$("si").textContent=won(inc);$("lin").textContent=(mo+1)+"월 수입";$("lex").textContent=(mo+1)+"월 지출";$("lpe").textContent=(mo+1)+"월 지출 예정";$("spe").textContent=won(pendExp(y,mo));var lw=$("lin").offsetWidth;if(lw)$("alab").style.width=lw+"px";
   if(acc.length)all=netW();$("asset").textContent=sg(all);$("asset").className="amt"+(all>0?" inc":all<0?" neg":"");
 
 
@@ -412,7 +414,7 @@ function extra(by,exp,inc){
     var h='<div class="sc" style="padding:18px 20px"><div class="cap">순자산</div><div class="amt'+(nw<0?" neg":"")+'" style="font-size:30px;margin-top:2px;text-align:right">'+sg(nw)+'</div><div class="nw"><div><span class="cap">자산</span><b class="inc">'+won(tA)+'</b></div><div><span class="cap">부채</span><b class="neg">'+won(tD)+'</b></div></div></div>';
     [0,1].forEach(function(d){
       var L=acc.filter(function(a){return!!atOf(a.t).d===!!d}).sort(function(a,b){return AT.indexOf(atOf(a.t))-AT.indexOf(atOf(b.t))});
-      h+='<div class="stt" style="margin-top:18px">'+(d?"부채":"자산")+'</div>'+(L.length?L.map(function(a){var T=atOf(a.t);return '<div class="cr" data-ac="'+a.id+'"><span class="ci" style="background:'+T.c+'">'+T.i+'</span><div class="cn"><b>'+esc(a.n)+'</b>'+(inNW(a)?"":"<span>순자산 제외</span>")+'</div><b class="cv'+(d?" neg":"")+'">'+(d?"−":"")+won(balOf(a))+'</b></div>'}).join(""):'<div class="hint">등록된 '+(d?"부채":"자산")+'이 없어요.</div>');
+      h+='<div class="stt" style="margin-top:18px">'+(d?"부채":"자산")+'</div>'+(L.length?L.map(function(a){var T=atOf(a.t);return '<div class="cr" data-ac="'+a.id+'"><span class="ci" style="background:'+T.c+'">'+T.i+'</span><div class="cn"><b>'+esc(a.n)+'</b>'+(inNW(a)?"":"<span>순자산 제외</span>")+'</div><b class="cv'+(d?" neg":"")+'">'+(d?"−":"")+won(balOf(a))+'</b></div>'}).join(""):'<div class="hint">등록된 '+(d?"부채가":"자산이")+' 없어요.</div>');
     });
     $("assetView").innerHTML=h;
   }
@@ -519,7 +521,7 @@ $("imp").onclick=function(){$("mdlg").close();uText("내보내기로 복사한 �
     persist();render()}catch(e){uAlert("데이터 형식이 올바르지 않아요.")}})};
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){render()});
 var editId=null,lpT=null,lpX=0,lpY=0,lpId=null;
-function showA(c){$("aMenu").hidden=c;$("aConf").hidden=!c;$("adlg").showModal()}
+function showA(c){$("aMenu").hidden=c;$("aConf").hidden=!c;$("adlg").showModal();try{var ae=document.activeElement;if(ae&&ae.blur)ae.blur();var sl=window.getSelection();if(sl)sl.removeAllRanges();setTimeout(function(){var s2=window.getSelection();if(s2)s2.removeAllRanges()},0)}catch(e){}}
 function startEdit(t){editId=t.id;fillAcSel(t.acc);document.querySelector('input[name=type][value='+t.type+']').checked=true;fillCats();$("cat").value=t.cat;ex=String(t.amount);$("date").value=t.date;$("memo").value=t.memo||"";sync();setP("");$("dlg").showModal()}
 $("dlg").addEventListener("close",function(){editId=null});
 function lpClear(){if(lpT){clearTimeout(lpT);lpT=null}}
@@ -586,10 +588,12 @@ $("rSave").onclick=function(){var a=parseInt($("rpAmt").value.replace(/,/g,""),1
   if(eRep){var old=rep.filter(function(r){return r.id===eRep})[0];o.last=old?old.last:"";rep=rep.map(function(r){return r.id===eRep?o:r})}
   else{if(d<=now.getDate())o.last=now.getFullYear()+"-"+pad(now.getMonth()+1);rep.push(o)}
   saveRep();$("rdlg").close();genRep();render()};
+function pendExp(y,mo){var ny=now.getFullYear(),nm=now.getMonth(),k=ny+"-"+pad(nm+1),t=0;if(y*12+mo<ny*12+nm)return 0;rep.forEach(function(r){if(r.type!=="expense")return;if(y*12+mo>ny*12+nm||r.last!==k)t+=r.amount});return t}
 function genRep(){var k=now.getFullYear()+"-"+pad(now.getMonth()+1),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),ch=0;
   rep.forEach(function(r,i){var d=Math.min(r.day,dim);if(r.last!==k&&now.getDate()>=d){tx.push({id:Date.now()+i,date:k+"-"+pad(d),type:r.type,amount:r.amount,cat:r.cat,memo:r.memo,acc:r.acc||0});r.last=k;ch=1}});
   if(ch){persist();saveRep()}}
 genRep();
+document.addEventListener("visibilitychange",function(){if(!document.hidden){now=new Date();genRep();render()}});
 /*DEMO-START*/
 if(!tx.length){
   var S=[[0,"e","식비","점심 김치찌개",9000],[0,"e","교통","지하철",1450],[1,"e","식비","커피",4500],[1,"e","쇼핑","다이소",12300],[2,"e","식비","저녁 치킨",23000],[2,"e","문화·여가","넷플릭스 구독",17000],[3,"i","부수입","중고거래",35000],[3,"e","교통","택시",14800],[4,"e","식비","마트 장보기",58200],[5,"e","의료","약국",6500],[5,"e","주거·통신","통신비",55000],[6,"i","용돈","용돈",100000],[6,"e","문화·여가","영화",15000],[6,"e","식비","브런치",21000]];
