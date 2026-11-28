@@ -597,12 +597,6 @@ function genRep(){var k=now.getFullYear()+"-"+pad(now.getMonth()+1),dim=new Date
   if(ch){persist();saveRep()}}
 genRep();
 document.addEventListener("visibilitychange",function(){if(!document.hidden){now=new Date();genRep();render()}});
-/*DEMO-START*/
-if(!tx.length){
-  var S=[[0,"e","식비","점심 김치찌개",9000],[0,"e","교통","지하철",1450],[1,"e","식비","커피",4500],[1,"e","쇼핑","다이소",12300],[2,"e","식비","저녁 치킨",23000],[2,"e","문화·여가","넷플릭스 구독",17000],[3,"i","부수입","중고거래",35000],[3,"e","교통","택시",14800],[4,"e","식비","마트 장보기",58200],[5,"e","의료","약국",6500],[5,"e","주거·통신","통신비",55000],[6,"i","용돈","용돈",100000],[6,"e","문화·여가","영화",15000],[6,"e","식비","브런치",21000]];
-  S.forEach(function(r,i){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-r[0]);tx.push({id:i+1,demo:1,date:iso(d),type:r[1]==="i"?"income":"expense",cat:r[2],memo:r[3],amount:r[4]})});
-}
-/*DEMO-END*/
 render();
 })();
 </script>
