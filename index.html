@@ -25,11 +25,15 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}
 button{font:inherit;color:inherit}
-main{max-width:520px;margin:0 auto;padding:12px 14px 220px}
+main{max-width:520px;margin:0 auto;padding:51px 14px 220px}
 .bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;min-height:44px}
 .pill{display:flex;align-items:center;background:var(--surface);border-radius:999px;height:44px;padding:0 6px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
 .pill button,.back{background:none;border:0;width:36px;height:36px;font-size:20px;cursor:pointer;display:grid;place-items:center;border-radius:50%;padding:0}
-.pill span{font-weight:700;font-size:15px;padding:0 4px;min-width:74px;text-align:center}
+.pill span{font-weight:700;font-size:17px;padding:0 4px;min-width:74px;text-align:center;position:relative;top:-1.3px}
+.pill .mp,.pill .mn{font-size:0;line-height:0;position:relative;align-self:center;margin:0}
+.pill .mp::before,.pill .mn::before{content:"";display:block;position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;background:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:22px 22px;mask-size:22px 22px}
+.pill .mp::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15 6l-6 6 6 6' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15 6l-6 6 6 6' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.pill .mn::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .back{font-size:26px}
 .back:focus-visible,#dlg button:focus-visible{outline:0}.bar b{font-size:17px}
 .card{background:var(--surface);border-radius:22px;padding:18px 20px;margin-bottom:12px}
