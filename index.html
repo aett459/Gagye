@@ -46,7 +46,7 @@ main{max-width:520px;margin:0 auto;padding:51px 14px 220px}
 .lk{background:none;border:0;color:var(--sub);font-size:13px;padding:0;cursor:pointer}
 .row{display:flex;align-items:center;gap:12px;padding:14px 20px}
 .row span:not(.chev){flex:1;font-size:15px}.row b{font-weight:700;font-size:16px}
-.ic{width:34px;height:34px;border-radius:10px;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;line-height:1;text-align:center;box-sizing:border-box;padding:0 0 .07em .07em;flex:none}
+.ic{width:34px;height:34px;border-radius:10px;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;line-height:1;text-align:center;flex:none}
 .nav{cursor:pointer}.chev{color:var(--sub);font-size:20px;flex:none}
 .neg{color:var(--red)}.inc{color:var(--inc)}
 .rec{display:grid;grid-template-columns:12px 40px minmax(0,1fr) 112px;align-items:center;column-gap:10px;max-width:300px;margin:0 auto;padding:9px 0 0;font-size:15px}
@@ -151,7 +151,7 @@ body:not([data-view="home"]) .quick{display:none}
 .lg i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
 .cr{display:flex;align-items:center;gap:12px;padding:10px 0}
 #ana .cr{max-width:340px;margin-left:auto;margin-right:auto}
-.ci{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;text-align:center;overflow:hidden;box-sizing:border-box;padding:0 0 .07em .07em;font-family:-apple-system,BlinkMacSystemFont,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;flex:none}
+.ci{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;flex:none;background-repeat:no-repeat;background-position:center}
 .cn{flex:1;min-width:0}.cn b{display:block;font-size:15px;font-weight:500}.cn span{font-size:12px;color:var(--sub)}
 .cv{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
 .addac{width:100%;border:0;border-radius:16px;padding:14px;font:inherit;font-weight:700;background:var(--surface);color:var(--pt);cursor:pointer;margin-top:4px}
@@ -313,6 +313,32 @@ body:not([data-view="home"]) .quick{display:none}
 
 <dialog id="udlg"><div class="msg" id="uMsg" style="font-size:15px;line-height:1.5;padding:6px 2px 12px;white-space:pre-line"></div><textarea id="uTx" hidden style="width:100%;height:120px;border:0;border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:10px;margin-bottom:10px"></textarea><div class="go"><button id="uNo">취소</button><button class="ok" id="uOk">확인</button></div></dialog>
 <script>
+var GC={};
+function glyphUrl(g){
+  if(GC[g]!==undefined)return GC[g];
+  var u="";
+  try{
+    var S=3,W=200,O=40*S,c=document.createElement("canvas");c.width=W;c.height=W;
+    var x=c.getContext("2d",{willReadFrequently:true});
+    x.font="700 "+(18*S)+"px -apple-system,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+    x.textAlign="center";x.textBaseline="middle";x.fillStyle="#1c1c1e";
+    x.fillText(g,W/2,W/2);
+    var d=x.getImageData(0,0,W,W).data,x0=W,x1=-1,y0=W,y1=-1,px,py;
+    for(py=0;py<W;py++)for(px=0;px<W;px++){if(d[(py*W+px)*4+3]>24){if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}}
+    if(x1>=0){
+      var o=document.createElement("canvas");o.width=O;o.height=O;
+      o.getContext("2d").drawImage(c,Math.round(O/2-(x0+x1+1)/2),Math.round(O/2-(y0+y1+1)/2));
+      u=o.toDataURL("image/png");
+    }
+  }catch(e){u=""}
+  GC[g]=u;return u;
+}
+function gci(bg,g){
+  var u=glyphUrl(g);
+  return u?'<span class="ci" style="background-color:'+bg+';background-image:url('+u+');background-size:100% 100%"></span>':'<span class="ci" style="background:'+bg+'">'+esc(g)+'</span>';
+}
+
+
 var uCb=null;
 function uOpen(m,cancel,tx,cb){var d=document.getElementById("udlg");document.getElementById("uMsg").textContent=m;var t=document.getElementById("uTx");t.hidden=tx===undefined;if(tx!==undefined)t.value=tx;document.getElementById("uNo").hidden=!cancel;uCb=cb;d.showModal();if(tx!==undefined&&tx)t.select()}
 function uAlert(m){uOpen(m,false,undefined,null)}
@@ -411,7 +437,7 @@ function extra(by,exp,inc){
         if(f>=0.07){var a=(off+len/2)/C*2*Math.PI-Math.PI/2;lb+='<text x="'+(100+R*Math.cos(a))+'" y="'+(100+R*Math.sin(a))+'" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central">'+Math.round(f*100)+'%</text>'}
         off+=len});
       h+='<div class="sc" style="padding:16px 14px">'+svg+'</g>'+lb+'</svg><div class="lg">'+rows.map(function(k){return '<span><i style="background:'+(COL[k]||"#98a1ab")+'"></i>'+esc(k)+'</span>'}).join("")+'</div></div>';
-      h+=rows.map(function(k){return '<div class="cr"><span class="ci" style="background:'+(COL[k]||"#98a1ab")+'">'+(IC[k]||"•")+'</span><div class="cn"><b>'+esc(k)+'</b><span>'+(src[k]/tot*100).toFixed(1)+'%</span></div><b class="cv">'+won(src[k])+'</b></div>'}).join("");
+      h+=rows.map(function(k){return '<div class="cr">'+gci((COL[k]||"#98a1ab"),(IC[k]||"•"))+'<div class="cn"><b>'+esc(k)+'</b><span>'+(src[k]/tot*100).toFixed(1)+'%</span></div><b class="cv">'+won(src[k])+'</b></div>'}).join("");
     }
     $("ana").innerHTML=h;
   }
@@ -421,7 +447,7 @@ function extra(by,exp,inc){
     var h='<div class="sc" style="padding:18px 20px"><div class="cap">순자산</div><div class="amt'+(nw<0?" neg":"")+'" style="font-size:30px;margin-top:2px;text-align:right">'+sg(nw)+'</div><div class="nw"><div><span class="cap">자산</span><b class="inc">'+won(tA)+'</b></div><div><span class="cap">부채</span><b class="neg">'+won(tD)+'</b></div></div></div>';
     [0,1].forEach(function(d){
       var L=acc.filter(function(a){return!!atOf(a.t).d===!!d}).sort(function(a,b){return AT.indexOf(atOf(a.t))-AT.indexOf(atOf(b.t))});
-      h+='<div class="stt" style="margin-top:18px">'+(d?"부채":"자산")+'</div>'+(L.length?L.map(function(a){var T=atOf(a.t);return '<div class="cr" data-ac="'+a.id+'"><span class="ci" style="background:'+T.c+'">'+T.i+'</span><div class="cn"><b>'+esc(a.n)+(inNW(a)?"":'<span class="xnw">순자산 제외</span>')+'</b></div><b class="cv'+(d?" neg":"")+'">'+(d?"−":"")+won(balOf(a))+'</b></div>'}).join(""):'<div class="hint">등록된 '+(d?"부채가":"자산이")+' 없어요.</div>');
+      h+='<div class="stt" style="margin-top:18px">'+(d?"부채":"자산")+'</div>'+(L.length?L.map(function(a){var T=atOf(a.t);return '<div class="cr" data-ac="'+a.id+'">'+gci(T.c,T.i)+'<div class="cn"><b>'+esc(a.n)+(inNW(a)?"":'<span class="xnw">순자산 제외</span>')+'</b></div><b class="cv'+(d?" neg":"")+'">'+(d?"−":"")+won(balOf(a))+'</b></div>'}).join(""):'<div class="hint">등록된 '+(d?"부채가":"자산이")+' 없어요.</div>');
     });
     $("assetView").innerHTML=h;
   }
