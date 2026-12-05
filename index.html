@@ -573,7 +573,11 @@ function quick(){
 $("qs").onclick=quick;
 $("q").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();quick()}});
 
-$("exp").onclick=function(){try{var bl=new Blob([JSON.stringify({open:open0,acc:acc,tx:tx,cats:CATS,col:COL,rep:rep})],{type:"application/json"}),l=document.createElement("a");l.href=URL.createObjectURL(bl);l.download="gagyebu-"+todayS+".json";document.body.appendChild(l);l.click();l.remove();toast("백업 파일을 내보냈어요")}catch(e){uAlert("파일을 내보내지 못했어요.")}};
+$("exp").onclick=async function(){var name="gagyebu-backup-"+todayS+".json",bl;try{bl=new Blob([JSON.stringify({open:open0,acc:acc,tx:tx,cats:CATS,col:COL,rep:rep})],{type:"application/json"})}catch(e){uAlert("파일을 내보내지 못했어요.");return}
+  var done=false;
+  try{var f=new File([bl],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});done=true}}catch(e){if(e&&e.name==="AbortError")return}
+  if(!done){try{var u=URL.createObjectURL(bl),l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}catch(e){uAlert("파일을 내보내지 못했어요.");return}}
+  toast("백업 파일을 내보냈어요")};
 $("imp").onclick=function(){$("fi").click()};
 $("fi").addEventListener("change",function(e){var f=e.target.files[0];e.target.value="";if(!f)return;var r=new FileReader();r.onload=function(){var j;try{j=JSON.parse(r.result);if(Array.isArray(j))j={tx:j};if(!Array.isArray(j.tx))throw 0}catch(x){uAlert("올바른 백업 파일이 아니에요.");return}
   var n=j.tx.filter(function(t){return t&&t.date&&t.amount}).length;
