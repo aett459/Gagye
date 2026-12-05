@@ -271,8 +271,7 @@ main>section{padding:0 37px}
   <div class="ti"><h1>기타</h1></div>
   <div class="h2" style="margin-top:0">등록</div>
   <textarea class="etcin" id="it"></textarea>
-  <div class="cap" style="margin:6px 2px 8px">계좌·분류 이름과 금액을 적으면 자동으로 채워져요. 앞에 12/3처럼 날짜도 적을 수 있어요.</div>
-  <button class="big" id="bulk">등록</button>
+  <button class="big" id="bulk" style="margin-top:8px">등록</button>
   <div class="h2">설정</div>
   <div class="sl">
     <div class="sr" data-sub="acc"><span class="n">자산 설정</span><span class="chev">›</span></div>
@@ -405,7 +404,7 @@ function render(){
   m.forEach(function(t){var o=dm[t.date]||(dm[t.date]={i:0,e:0});
     if(t.type==="income"){inc+=t.amount;o.i+=t.amount}else{exp+=t.amount;o.e+=t.amount;by[t.cat]=(by[t.cat]||0)+t.amount}});
   var all=tx.reduce(function(s,t){return s+(t.type==="income"?t.amount:-t.amount)},open0);
-  var rem=inc-exp;$("se").textContent=exp.toLocaleString("ko-KR");$("si").textContent=inc.toLocaleString("ko-KR");$("spe").textContent=pendExp(y,mo).toLocaleString("ko-KR");$("lrem").textContent=(mo+1)+"월 남은 돈";$("rem").textContent=sg(rem);$("rem").className="amt"+(rem<0?" neg":"");
+  var rem=inc-exp-pendExp(y,mo);$("se").textContent=exp.toLocaleString("ko-KR");$("si").textContent=inc.toLocaleString("ko-KR");$("spe").textContent=pendExp(y,mo).toLocaleString("ko-KR");$("lrem").textContent=(mo+1)+"월 남은 돈";$("rem").textContent=sg(rem);$("rem").className="amt";
   if(acc.length)all=netW();$("asset").textContent=sg(all);$("asset").className="amt"+(all>0?" inc":all<0?" neg":"");
 
 
