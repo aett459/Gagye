@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>가계부</title>
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
@@ -164,8 +164,9 @@ body:not([data-view="home"]) .quick{display:none}
 #dlg[open]{display:flex;flex-direction:column}
 .eh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 0;min-height:56px}
 .eh b{font-size:17px}
-#cancel{justify-self:start}
-#save{justify-self:end;background:none;border:0;color:var(--pt);font-size:16px;font-weight:700;cursor:pointer;padding:8px 6px}
+.hr{justify-self:end;display:flex;align-items:center;gap:2px}
+#cancel{width:36px;height:36px}
+#save{background:none;border:0;color:var(--pt);font-size:16px;font-weight:700;cursor:pointer;padding:8px 6px}
 .et{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border-radius:16px;padding:4px;margin:12px 14px}
 .et label{text-align:center;padding:10px 0;border-radius:13px;cursor:pointer;color:var(--sub)}
 .et input{display:none}
@@ -179,6 +180,13 @@ body:not([data-view="home"]) .quick{display:none}
 #dlg[data-p=pad] #rAmt .el,#dlg[data-p=cat] [data-r=cat] .el,#dlg[data-p=acc] [data-r=acc] .el,.er:focus-within .el{color:var(--pt);font-weight:700}
 .er.err .el{color:var(--red)!important}
 #dlg #amt{font-size:20px;font-weight:700;color:var(--ac);caret-color:transparent}
+
+/* 날짜 왼쪽 정렬 */
+#date{display:block;width:100%;text-align:left;-webkit-appearance:none;appearance:none;min-height:44px}
+#date::-webkit-date-and-time-value{text-align:left;margin:0;padding:0}
+#date::-webkit-datetime-edit{padding:0;text-align:left}
+/* 키패드 연타 시 확대 방지 */
+#dlg,#dlg button,#kp,#kp button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .ph{color:var(--sub)}
 .vd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
 #pnl{background:var(--surface);border-radius:22px 22px 0 0;box-shadow:0 -2px 12px rgba(0,0,0,.08);padding-bottom:env(safe-area-inset-bottom,0px);overflow:hidden}
@@ -300,14 +308,14 @@ main>section{padding:0 37px}
 <nav class="tabs"><button class="tab" data-go="home"><i><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></i>홈</button><button class="tab" data-go="list"><i><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></i>내역</button><button class="tab" data-go="ana"><i><svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="8" width="4" height="12" rx="1"/></svg></i>통계</button><button class="tab" data-go="asset"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/></svg></i>자산</button><button class="tab" data-go="etc"><i><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></i>기타</button></nav>
 
 <dialog id="dlg" data-p="pad">
-  <div class="eh"><button class="back" id="cancel" type="button" aria-label="닫기"><svg width="13" height="24" viewBox="0 0 13 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L2 12l9 10"/></svg></button><b id="ttl">지출</b><button id="save" type="button">저장</button></div>
+  <div class="eh"><span></span><b id="ttl">지출</b><div class="hr"><button class="back" id="cancel" type="button" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button id="save" type="button">저장</button></div></div>
   <div class="et"><label><input type="radio" name="type" value="income">수입</label><label><input type="radio" name="type" value="expense" checked>지출</label></div>
   <div class="ef"><div class="ec">
     <div class="er"><span class="el">날짜</span><input id="date" class="ev" type="date"></div>
-    <div class="er" id="rAmt" data-r="pad"><span class="el">금액</span><input id="amt" class="ev" type="text" inputmode="none" readonly placeholder="0"></div>
+    <div class="er" id="rAmt" data-r="pad"><span class="el">금액</span><input id="amt" class="ev" type="text" inputmode="none" readonly tabindex="-1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" placeholder="0"></div>
     <div class="er" data-r="cat"><span class="el">분류</span><div class="ev" id="vCat"></div></div>
     <div class="er" data-r="acc"><span class="el">자산</span><div class="ev" id="vAcc"></div></div>
-    <div class="er"><span class="el">내용</span><input id="memo" class="ev" type="text" maxlength="40" placeholder="예: 점심, 지하철"></div>
+    <div class="er"><span class="el">내용</span><input id="memo" class="ev" type="text" autocomplete="off" maxlength="40" placeholder="예: 점심, 지하철"></div>
   </div></div>
   <select id="cat" hidden></select><select id="acSel" hidden></select>
   <div id="pnl"><div id="kp"><button type="button" data-k="+" class="o">+</button><button type="button" data-k="-" class="o">−</button><button type="button" data-k="×" class="o">×</button><button type="button" data-k="÷" class="o">÷</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="=" class="o">=</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="." class="o">.</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="b" class="o">⌫</button><button type="button" data-k="00">00</button><button type="button" data-k="0">0</button><button type="button" data-k="000">000</button><button type="button" data-k="ok" class="k">확인</button></div><div id="cp"></div><div id="ap"></div></div>
@@ -679,41 +687,45 @@ genRep();
 document.addEventListener("visibilitychange",function(){if(!document.hidden){now=new Date();genRep();render()}});
 render();
 
-/* 설정 세부 화면: 오른쪽 스와이프로 뒤로가기 */
+/* 오른쪽 스와이프로 뒤로가기 (설정 세부 화면 + 추가/수정 창) */
 (function(){
-  var el=$("v-sub"),sx=0,sy=0,dx=0,t0=0,drag=false,track=false;
-  function reset(anim){el.style.transition=anim?"transform .22s ease, opacity .22s ease":"";el.style.transform="";el.style.opacity="";}
-  document.addEventListener("touchstart",function(e){
-    track=false;drag=false;
-    if(view!=="sub"||e.touches.length!==1)return;
-    if(e.target.closest&&e.target.closest("input,textarea,select,#pnl"))return;
-    var t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=0;t0=Date.now();track=true;el.style.transition="none";
-  },{passive:true});
-  document.addEventListener("touchmove",function(e){
-    if(!track)return;
-    var t=e.touches[0],mx=t.clientX-sx,my=t.clientY-sy;
-    if(!drag){
-      if(Math.abs(my)>10&&Math.abs(my)>Math.abs(mx)){track=false;reset(false);return}
-      if(mx>10&&mx>Math.abs(my)*1.5)drag=true;else return;
+  function swipeBack(el,active,done){
+    var sx=0,sy=0,dx=0,t0=0,drag=false,track=false;
+    function reset(anim){el.style.transition=anim?"transform .22s ease, opacity .22s ease":"";el.style.transform="";el.style.opacity=""}
+    document.addEventListener("touchstart",function(e){
+      track=false;drag=false;
+      if(!active()||e.touches.length!==1)return;
+      if(e.target.closest&&e.target.closest("input,textarea,select,#pnl"))return;
+      var t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=0;t0=Date.now();track=true;el.style.transition="none";
+    },{passive:true});
+    document.addEventListener("touchmove",function(e){
+      if(!track)return;
+      var t=e.touches[0],mx=t.clientX-sx,my=t.clientY-sy;
+      if(!drag){
+        if(Math.abs(my)>10&&Math.abs(my)>Math.abs(mx)){track=false;reset(false);return}
+        if(mx>10&&mx>Math.abs(my)*1.5)drag=true;else return;
+      }
+      dx=Math.max(0,mx);e.preventDefault();
+      el.style.transform="translateX("+dx+"px)";
+      el.style.opacity=String(1-Math.min(dx/window.innerWidth,1)*.5);
+    },{passive:false});
+    function end(){
+      if(!track)return;track=false;
+      if(!drag){reset(false);return}
+      drag=false;
+      var fast=dx/Math.max(1,Date.now()-t0)>.5;
+      if(dx>window.innerWidth*.3||(fast&&dx>50)){
+        el.style.transition="transform .18s ease, opacity .18s ease";
+        el.style.transform="translateX(100%)";el.style.opacity="0";
+        setTimeout(function(){reset(false);done()},180);
+      }else reset(true);
     }
-    dx=Math.max(0,mx);
-    e.preventDefault();
-    el.style.transform="translateX("+dx+"px)";
-    el.style.opacity=String(1-Math.min(dx/window.innerWidth,1)*.5);
-  },{passive:false});
-  function end(){
-    if(!track)return;track=false;
-    if(!drag){reset(false);return}
-    drag=false;
-    var fast=dx/Math.max(1,Date.now()-t0)>.5;
-    if(dx>window.innerWidth*.3||(fast&&dx>50)){
-      el.style.transition="transform .18s ease, opacity .18s ease";
-      el.style.transform="translateX(100%)";el.style.opacity="0";
-      setTimeout(function(){reset(false);delM=false;ordM=false;go("etc")},180);
-    }else reset(true);
+    document.addEventListener("touchend",end);
+    document.addEventListener("touchcancel",end);
   }
-  document.addEventListener("touchend",end);
-  document.addEventListener("touchcancel",end);
+  swipeBack($("v-sub"),function(){return view==="sub"&&!$("dlg").open},function(){delM=false;ordM=false;go("etc")});
+  swipeBack($("dlg"),function(){return $("dlg").open},function(){$("dlg").close()});
+  document.addEventListener("gesturestart",function(e){e.preventDefault()});
 })();
 })();
 </script>
