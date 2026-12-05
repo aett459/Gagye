@@ -1,13 +1,20 @@
-const CACHE="gagyebu-v13";
-const FILES=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(f=>c.add(new Request(f,{cache:"reload"}))))).then(()=>self.skipWaiting()))});
+const CACHE="gagyebu-v14";
+const HOSTS=["fonts.googleapis.com","fonts.gstatic.com"];
+self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.add("./")).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
-  if(e.request.method!=="GET")return;
-  const u=new URL(e.request.url);
-  if(u.origin!==location.origin)return;
-  e.respondWith(caches.match(e.request).then(hit=>{
-    const net=fetch(e.request.url,{cache:"no-cache"}).then(r=>{if(r.ok)caches.open(CACHE).then(c=>c.put(e.request,r.clone()));return r}).catch(()=>hit);
+  const r=e.request;
+  if(r.method!=="GET")return;
+  const u=new URL(r.url);
+  const same=u.origin===location.origin;
+  if(!same&&!HOSTS.includes(u.hostname))return;
+  const save=res=>{if(res&&(res.ok||res.type==="opaque")){const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c))}return res};
+  if(r.mode==="navigate"){
+    e.respondWith(fetch(r).then(save).catch(()=>caches.match(r,{ignoreSearch:true}).then(h=>h||caches.match("./"))));
+    return;
+  }
+  e.respondWith(caches.match(r).then(hit=>{
+    const net=fetch(r).then(save).catch(()=>hit);
     return hit||net;
   }));
 });
