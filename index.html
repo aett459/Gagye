@@ -227,6 +227,11 @@ main>section{padding:0 37px}
 .ti{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:40px 24px 14px;margin:0 -37px}
 .ti h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.5px;line-height:1.45}
 .ti .pill{flex:none}
+.sbx{position:relative;margin-bottom:12px}.sbx .search{display:block;margin:0;padding-right:44px;-webkit-appearance:none;appearance:none}.sbx .search::-webkit-search-cancel-button{display:none}.sbx svg{position:absolute;right:14px;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:var(--sub);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.sbx .sx{display:none;position:absolute;right:0;top:0;width:48px;height:100%;border:0;background:none;padding:0;place-items:center;color:var(--sub);cursor:pointer}.sbx.has .sx{display:grid}.sbx.has>svg{display:none}.sbx .sx svg{position:static;margin:0;width:18px;height:18px}
+.ti{padding-left:37px;padding-right:37px}
+.ti .pill{width:141px;height:35px;padding:0 3px;justify-content:space-between}
+.ti .pill button{width:30px;height:30px;flex:none}
+.ti .pill span{flex:1;min-width:0;font-size:16px;padding:0}
 #v-etc{max-width:none;margin:0}
 #v-home .card{border-radius:20px;padding:14px 16px 14px 20px;margin-bottom:8px;min-height:56px}
 .h2{font-size:15px;font-weight:700;margin:24px 0 8px}
@@ -252,7 +257,7 @@ main>section{padding:0 37px}
 
 <section id="v-list" hidden>
   <div class="ti"><h1>내역</h1><div class="pill"><button class="mp" aria-label="이전 달">‹</button><span class="ym"></span><button class="mn" aria-label="다음 달">›</button></div></div>
-  <input class="search" id="sq" type="search" placeholder="검색" aria-label="분류나 메모로 검색">
+  <div class="sbx" id="sbx"><input class="search" id="sq" type="search" placeholder="검색" aria-label="분류나 메모로 검색" autocomplete="off" autocorrect="off" enterkeyhint="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><button class="sx" id="sqx" type="button" aria-label="검색어 지우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
   <div class="card sum" id="lsum"></div>
   <div id="lst"></div>
 </section>
@@ -503,9 +508,10 @@ document.addEventListener("click",function(e){
   if((n=t.closest("[data-id]"))){lpId=n.getAttribute("data-id");showA(true);return}
   if((n=t.closest(".cell[data-d]"))){sel=n.getAttribute("data-d");render();return}
   if((n=t.closest("[data-sub]"))){sub=n.getAttribute("data-sub");delM=false;ordM=false;go("sub");return}
-  if((n=t.closest("[data-go]"))){go(n.getAttribute("data-go"));return}
+  if((n=t.closest("[data-go]"))){var gv=n.getAttribute("data-go");if(gv==="list"&&view==="list"&&$("sq").value){$("sq").value="";$("sbx").classList.remove("has")}go(gv);return}
 });
-$("sq").addEventListener("input",render);
+$("sq").addEventListener("input",function(){$("sbx").classList.toggle("has",!!this.value);render()});
+$("sqx").addEventListener("click",function(){var s=$("sq");s.value="";$("sbx").classList.remove("has");render();s.focus()});
 function fillCats(){var t=document.querySelector('input[name=type]:checked').value;$("cat").innerHTML=CATS[t].map(function(c){return"<option>"+c+"</option>"}).join("")}
 document.querySelectorAll("input[name=type]").forEach(function(r){r.addEventListener("change",function(){fillCats();$("cat").selectedIndex=-1;sync()})});
 function add(o){snap();tx.push({id:Date.now(),date:o.date,type:o.type,amount:o.amount,cat:o.cat,memo:o.memo});persist();var p=o.date.split("-");cur=new Date(+p[0],+p[1]-1,1);render();done("추가했어요")}
