@@ -435,7 +435,7 @@ function render(){
 
 
 
-  var rc=m.slice(0,5).map(function(t){return '<div class="rec"><i class="dot" style="background:'+(COL[t.cat]||"#98a1ab")+'"></i><span class="sm" style="margin-right:4px">'+t.date.slice(5).replace("-","/")+'</span><span class="nm">'+esc(t.memo||t.cat)+'</span><span class="a'+(t.type==="income"?" i":"")+'">'+(t.type==="income"?"+":"−")+won(t.amount)+"</span></div>"}).join("");
+  var rc=m.slice(0,7).map(function(t){return '<div class="rec"><i class="dot" style="background:'+(COL[t.cat]||"#98a1ab")+'"></i><span class="sm" style="margin-right:4px">'+t.date.slice(5).replace("-","/")+'</span><span class="nm">'+esc(t.memo||t.cat)+'</span><span class="a'+(t.type==="income"?" i":"")+'">'+(t.type==="income"?"+":"−")+won(t.amount)+"</span></div>"}).join("");
   $("recent").innerHTML=rc||'<div class="hint">아직 내역이 없어요. 아래에 "오늘 커피 4500원"처럼 적어 보세요.</div>';
 
   if(view==="list"){
