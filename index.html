@@ -150,6 +150,9 @@ body:not([data-view="home"]) .quick{display:none}
 .nbar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--line)}.nbar i{display:block;height:100%}
 .ci{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;flex:none;background-repeat:no-repeat;background-position:center}
 .ci.s{width:24px;height:24px;font-size:12px;font-weight:700;color:#3a3f4b}
+.ci.p{background:var(--pb);color:var(--pf);box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ci.p{background:var(--db);color:var(--df);box-shadow:none}}
+:root[data-theme="dark"] .ci.p{background:var(--db);color:var(--df);box-shadow:none}
 .cn{flex:1;min-width:0}.cn b{display:block;font-size:15px;font-weight:500}.cn span{font-size:12px;color:var(--sub)}
 .cv{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
 .addac{width:100%;border:0;border-radius:16px;padding:14px;font:inherit;font-weight:700;background:var(--surface);color:var(--pt);cursor:pointer;margin-top:4px}
@@ -390,13 +393,21 @@ document.getElementById("uOk").onclick=function(){var cb=uCb,t=document.getEleme
 (function(){
 var KEY="gagyebu:v1",OPEN="gagyebu:open",ACC="gagyebu:acc";
 function catIco(k){function w(b){return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+b+'</svg>'}
-var M=[["식비",'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3v11"/>'],["월세",'<path d="M4 11l8-7 8 7M6 10v10h12V10"/>'],["주거",'<path d="M4 11l8-7 8 7M6 10v10h12V10"/>'],["보험",'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'],["취미",'<path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z"/>'],["교통",'<rect x="5" y="4" width="14" height="13" rx="2"/><path d="M5 12h14M8 20v-3M16 20v-3"/>'],["쇼핑",'<path d="M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0"/>'],["문화",'<path d="M8 5v14l11-7z"/>'],["의료",'<path d="M12 5v14M5 12h14"/>'],["월급",'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/>'],["용돈",'<path d="M4 10h16v10H4zM12 10v10M4 14h16M12 10c-1-4-5-4-4-1M12 10c1-4 5-4 4-1"/>'],["부수입",'<circle cx="12" cy="12" r="8"/><path d="M12 8v8"/>'],["기타",'<path d="M6 12h.01M12 12h.01M18 12h.01"/>']];
+if(String(k).indexOf("취미")>=0)return w('<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2" fill="#F2C94C"/>');
+var M=[["식비",'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3v11"/>'],["교통",'<rect x="5" y="4" width="14" height="13" rx="2"/><path d="M5 12h14M8 20v-3M16 20v-3"/>'],["월세",'<path d="M4 11l8-7 8 7M6 10v10h12V10"/>'],["생활비",'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'],["고정",'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>'],["보험",'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'],["쇼핑",'<path d="M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0"/>'],["의료",'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'],["월급",'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/>'],["용돈",'<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7V6a2 2 0 0 1 2-2h11M16 13.5h.01"/>'],["부수입",'<path d="M4 17l6-6 4 4 6-7M15 8h5v5"/>'],["기타",'<path d="M6 12h.01M12 12h.01M18 12h.01"/>']];
 for(var i=0;i<M.length;i++)if(String(k).indexOf(M[i][0])>=0)return w(M[i][1]);
 return w('<circle cx="12" cy="12" r="2.5" fill="currentColor"/>')}
 var ICO=(function(){function w(b){return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+b+'</svg>'}
 return{bank:w('<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>'),cash:w('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>'),etc:w('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/>'),ghost:w('<path d="M6 20V11a6 6 0 0 1 12 0v9l-3-2-3 2-3-2z"/><path d="M10 11h.01M14 11h.01"/>'),debt:w('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>')}})();
-var CATS={expense:["식비","월세","🫥 고정","보험","쇼핑","취미","🏠 기타","기타"],income:["월급","용돈","부수입","기타"]};
-var COL={"식비":"#f5a524","월세":"#6b7a99","🫥 고정":"#c9b8f0","보험":"#1e7a4a","쇼핑":"#ef8fad","취미":"#a9dfa0","🏠 기타":"#a9744f","교통":"#3bb3c9","주거·통신":"#6b7a99","문화·여가":"#8b5cf6","의료":"#34c27a","기타":"#98a1ab","월급":"#3182f6","용돈":"#34c27a","부수입":"#f5a524"};
+var CATS={expense:["식비","교통","월세","생활비","고정","보험","쇼핑","취미","의료","기타"],income:["월급","용돈","부수입","기타"]};
+var COL={"식비":"#f5a524","교통":"#4ab3f4","월세":"#6b7a99","생활비":"#2aa7b5","고정":"#9a8a78","보험":"#2e8f5b","쇼핑":"#8fa31a","취미":"#c8a45c","의료":"#5cb85c","기타":"#98a1ab","월급":"#3182f6","용돈":"#d9a514","부수입":"#14b8a6"};
+var NEWCOL0=Object.assign({},COL);
+var PAS={"식비":["#FAEEDA","#633806","#854F0B"],"교통":["#E6F1FB","#0C447C","#185FA5"],"월세":["#E6EAEE","#2B3A47","#46586A"],"생활비":["#D3F0F0","#0B4F55","#11707A"],"고정":["#E8E4E0","#3A332D","#5E544B"],"보험":["#E4EDE3","#2E4A2D","#466B44"],"쇼핑":["#F2F6CF","#4A5200","#6B7A00"],"취미":["#F0E8D6","#3A3A44","#3A3A44"],"의료":["#EAF3DE","#27500A","#3B6D11"],"기타":["#F1EFE8","#2C2C2A","#5F5E5A"],"월급":["#E6F1FB","#0C447C","#185FA5"],"용돈":["#FBF6D0","#5C4B00","#7D6700"],"부수입":["#E1F5EE","#085041","#0F6E56"]};
+function mixH(a,b,t){var x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16),r="#";[16,8,0].forEach(function(sh){var m=Math.round(((x>>sh)&255)*(1-t)+((y>>sh)&255)*t);r+=("0"+m.toString(16)).slice(-2)});return r}
+function pas(k){var p=PAS[k],l,d;if(p){l=[p[0],p[2]];d=[p[1],p[0]]}else{var c=COL[k]||"#98a1ab";l=[mixH(c,"#ffffff",.82),mixH(c,"#000000",.3)];d=[mixH(c,"#000000",.62),mixH(c,"#ffffff",.75)]}return"--pb:"+l[0]+";--pf:"+l[1]+";--db:"+d[0]+";--df:"+d[1]}
+var NEWC={expense:["식비","교통","월세","생활비","고정","보험","쇼핑","취미","의료","기타"],income:["월급","용돈","부수입","기타"]};
+var LEGC=["식비","월세","🫥 고정","보험","쇼핑","취미","🏠 기타","기타","주거·통신","문화·여가","교통","의료","월급","용돈","부수입"];
+var RENM={"🫥 고정":"고정","🏠 기타":"생활비","주거·통신":"생활비","문화·여가":"취미"};
 var tx=[],open0=0,anaT="expense",acc=[],editAc=null;
 function ld(k,d){try{return localStorage.getItem(k)}catch(e){return null}}
 try{tx=JSON.parse(ld(KEY)||"[]")||[]}catch(e){tx=[]}
@@ -404,8 +415,19 @@ open0=parseInt(ld(OPEN)||"0",10)||0;try{acc=JSON.parse(ld(ACC)||"[]")||[]}catch(
 function sv(k,v){try{localStorage.setItem(k,v)}catch(e){toast("저장하지 못했어요. 백업을 내보내 주세요")}}
 function persist(){sv(KEY,JSON.stringify(tx.filter(function(t){return!t.demo})))}
 var CK="gagyebu:cats2",RK="gagyebu:rep",rep=[],PAL=["#f5a524","#3bb3c9","#6b7a99","#e5628a","#8b5cf6","#34c27a","#3182f6","#ef6a4c","#2fa4a0","#b5883e"];
-try{var sc=JSON.parse(ld(CK)||"null");if(sc&&sc.c&&sc.l){CATS=sc.c;COL=sc.l}}catch(e){}
+var sc0=false;try{var sc=JSON.parse(ld(CK)||"null");if(sc&&sc.c&&sc.l){CATS=sc.c;COL=sc.l;sc0=true}}catch(e){}
 try{rep=JSON.parse(ld(RK)||"[]")||[]}catch(e){rep=[]}
+function migCats(){var oc=CATS,kc={};
+  ["expense","income"].forEach(function(t){var base=NEWC[t].slice(0,-1),last=NEWC[t][NEWC[t].length-1],cu=[];
+    (oc[t]||[]).forEach(function(c){if(LEGC.indexOf(c)<0&&base.indexOf(c)<0&&cu.indexOf(c)<0&&c!==last){cu.push(c);if(COL[c])kc[c]=COL[c]}});
+    CATS[t]=base.concat(cu,[last])});
+  COL=Object.assign({},NEWCOL0,kc);
+  tx.forEach(function(x){if(x.type==="expense"&&RENM[x.cat])x.cat=RENM[x.cat]});
+  rep.forEach(function(r){if(r.type==="expense"&&RENM[r.cat])r.cat=RENM[r.cat]});
+  persist();saveRep();saveCats()}
+var MK="gagyebu:mig3";
+if(sc0&&ld(MK)!=="1")migCats();
+sv(MK,"1");
 var SNAP=null;function snap(){SNAP=JSON.stringify({o:open0,a:acc,t:tx,c:CATS,l:COL,r:rep})}
 function persistAll(){persist();sv(ACC,JSON.stringify(acc));sv(OPEN,String(open0));saveCats();saveRep()}
 function restore(){if(!SNAP)return;var j=JSON.parse(SNAP);open0=j.o;acc=j.a;tx=j.t;CATS=j.c;COL=j.l;rep=j.r;persistAll();render()}
@@ -474,7 +496,6 @@ function extra(by,exp,inc){
     var isE=anaT==="expense",src={},tot=isE?exp:inc;
     tx.forEach(function(t){if(t.date.slice(0,7)===cur.getFullYear()+"-"+pad(cur.getMonth()+1)&&(t.type==="income")===!isE)src[t.cat]=(src[t.cat]||0)+t.amount});
     var rows=Object.keys(src).sort(function(a,b){return src[b]-src[a]});
-    var IC={"식비":"🍚","월세":"🏠","보험":"🛡️","취미":"🎨","교통":"🚌","주거·통신":"🏠","쇼핑":"🛍️","문화·여가":"🎬","의료":"💊","기타":"•","월급":"💼","용돈":"🎁","부수입":"💰"};
     var tt2=inc+exp,pi2=tt2>0?Math.round(inc/tt2*100):0,pe2=tt2>0?100-pi2:0,bl=inc-exp;
     var h='<div class="sc" style="padding:12px 16px"><div class="amt'+(bl<0?" neg":"")+'" style="font-size:26px;margin:0 0 8px;text-align:center">'+sg(bl)+'</div><div class="nbar"><i style="width:'+pi2+'%;background:var(--inc)"></i><i style="width:'+pe2+'%;background:var(--red)"></i></div><div class="rowb" style="font-size:12px;margin-top:6px"><span class="inc">수입 '+won(inc)+'</span><span class="neg">지출 '+won(exp)+'</span></div></div>';
     h+='<div class="tg"><button data-at="income" class="'+(!isE?"on":"")+'">수입</button><button data-at="expense" class="'+(isE?"on":"")+'">지출</button></div>';
@@ -486,7 +507,7 @@ function extra(by,exp,inc){
         if(f>=0.07){var a=(off+len/2)/C*2*Math.PI-Math.PI/2;lb+='<text x="'+(100+R*Math.cos(a))+'" y="'+(100+R*Math.sin(a))+'" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central">'+Math.round(f*100)+'%</text>'}
         off+=len});
       h+='<div class="sc" style="padding:16px 14px">'+svg+'</g>'+lb+'</svg><div class="lg">'+rows.map(function(k){return '<span><i style="background:'+(COL[k]||"#98a1ab")+'"></i>'+esc(k)+'</span>'}).join("")+'</div></div>';
-      h+=rows.map(function(k){return '<div class="cr">'+'<span class="ci s" style="background:'+(COL[k]||"#98a1ab")+';color:#fff">'+catIco(k)+'</span>'+'<div class="cn"><b>'+esc(k)+'<span style="display:inline;font-weight:400;font-size:13px;color:var(--sub);margin-left:6px">'+(src[k]/tot*100).toFixed(1)+'%</span></b></div><b class="cv">'+won(src[k])+'</b></div>'}).join("");
+      h+=rows.map(function(k){return '<div class="cr">'+'<span class="ci s p" style="'+pas(k)+'">'+catIco(k)+'</span>'+'<div class="cn"><b>'+esc(k)+'<span style="display:inline;font-weight:400;font-size:13px;color:var(--sub);margin-left:6px">'+(src[k]/tot*100).toFixed(1)+'%</span></b></div><b class="cv">'+won(src[k])+'</b></div>'}).join("");
     }
     $("ana").innerHTML=h;
   }
@@ -538,7 +559,7 @@ document.querySelectorAll("input[name=type]").forEach(function(r){r.addEventList
 function add(o){snap();tx.push({id:Date.now(),date:o.date,type:o.type,amount:o.amount,cat:o.cat,memo:o.memo});persist();var p=o.date.split("-");cur=new Date(+p[0],+p[1]-1,1);render();done("추가했어요")}
 $("open").onclick=function(){editId=null;ex="";fillAcSel(lastAc||(acc[0]&&acc[0].id)||0);document.querySelector("input[name=type][value=expense]").checked=true;$("memo").value="";$("date").value=(view==="cal"?sel:todayS);fillCats();$("cat").selectedIndex=-1;sync();setP("pad");$("dlg").showModal()};
 $("cancel").onclick=function(){$("dlg").close()};
-var ex="",lastAc=0,ICN={"식비":"🍚","교통":"🚌","주거·통신":"🏠","쇼핑":"🛍️","문화·여가":"🎬","의료":"💊","기타":"•","월급":"💼","용돈":"🎁","부수입":"💰"};
+var ex="",lastAc=0;
 function grid(title,cells){var n=(4-cells.length%4)%4;return '<div class="gh"><span>'+title+'</span><button type="button" data-x="1" aria-label="닫기">✕</button></div><div class="gg">'+cells.join("")+new Array(n+1).join('<span class="gc"></span>')+'</div>'}
 function setP(p){$("dlg").setAttribute("data-p",p||"")}
 function fmtEx(x){return x.replace(/\d+(?:\.\d*)?/g,function(m){var q=m.split(".");return Number(q[0]).toLocaleString("ko-KR")+(q.length>1?"."+q[1]:"")})}
@@ -575,10 +596,12 @@ function guess(s,inc){
   if(inc)return/월급/.test(s)?"월급":/용돈/.test(s)?"용돈":/부수입|알바/.test(s)?"부수입":"기타";
   if(/커피|카페|밥|식|점심|저녁|아침|치킨|술|마트|배달|간식/.test(s))return"식비";
   if(/택시|버스|지하철|교통|주유|기차|KTX/i.test(s))return"교통";
-  if(/약|병원|의원|치과/.test(s))return"의료";
-  if(/쇼핑|옷|쿠팡|다이소|헤어/.test(s))return"쇼핑";
-  if(/영화|게임|공연|여행|넷플|구독/.test(s))return"문화·여가";
-  if(/월세|관리비|통신|전기|가스|인터넷|폰/.test(s))return"주거·통신";
+  if(/병원|의원|치과|약국|약값/.test(s))return"의료";
+  if(/월세/.test(s))return"월세";
+  if(/다이소|관리비|전기|가스|수도|정수기|휴지|세제|샴푸|생필품|공과금/.test(s))return"생활비";
+  if(/통신|인터넷|구독|넷플|휴대폰|핸드폰/.test(s))return"고정";
+  if(/쇼핑|옷|쿠팡/.test(s))return"쇼핑";
+  if(/영화|게임|공연|여행|야구|웹툰|소설/.test(s))return"취미";
   return"기타"}
 function quick(){
   var s=$("q").value.trim();if(!s)return;
@@ -604,7 +627,7 @@ $("fi").addEventListener("change",function(e){var f=e.target.files[0];e.target.v
   var n=j.tx.filter(function(t){return t&&t.date&&t.amount}).length;
   uConfirm("현재 데이터를 백업 파일 내용으로 바꿀까요?\n(내역 "+n+"건)",function(){snap();
     tx=j.tx.filter(function(t){return t&&t.date&&t.amount});acc=Array.isArray(j.acc)?j.acc:[];rep=Array.isArray(j.rep)?j.rep:[];open0=+j.open||0;
-    if(j.cats&&j.cats.expense&&j.cats.income&&j.col){CATS=j.cats;COL=j.col}
+    if(j.cats&&j.cats.expense&&j.cats.income&&j.col){CATS=j.cats;COL=j.col;if(CATS.expense.some(function(c){return RENM[c]!=null}))migCats()}
     persistAll();render();done("가져왔어요")})};r.readAsText(f)});
 function rx(x){return x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
 function take(t,n){var re=new RegExp("(^|\\s)"+rx(n)+"(?=\\s|$)");return re.test(t)?t.replace(re," "):null}
