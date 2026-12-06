@@ -527,7 +527,7 @@ function extra(by,exp,inc){
     var h='<div class="sc" style="padding:12px 16px"><div class="amt'+(tA<0?" neg":"")+'" style="font-size:26px;margin:0 0 8px;text-align:center">'+sg(tA)+'</div><div class="nbar"><i style="width:'+pa+'%;background:var(--inc)"></i><i style="width:'+pd+'%;background:var(--ex)"></i></div><div class="rowb" style="font-size:12px;margin-top:6px"><span class="inc">자산 '+won(tA)+'</span><span style="color:var(--ex)">제외 '+won(tX)+'</span></div></div>';
     [0,1].forEach(function(d){
       var L=acc.filter(function(a){return!!atOf(a.t).d===!!d}).sort(function(a,b){return AT.indexOf(atOf(a.t))-AT.indexOf(atOf(b.t))});
-      h+='<div class="stt" style="margin-top:18px">'+(d?"부채":"자산")+'</div>'+(L.length?L.map(function(a){var T=atOf(a.t);return '<div class="cr" data-ac="'+a.id+'">'+'<span class="ci s" style="background:'+T.c+'">'+(ICO[T.k]||ICO.etc)+'</span><div class="cn"><b>'+esc(a.n)+(a.ex?'<span class="xnw">목록에만</span>':inNW(a)?"":'<span class="xnw">순자산 제외</span>')+'</b></div><b class="cv'+(d?" neg":"")+'">'+(d?"−":"")+won(balOf(a))+'</b></div>'}).join(""):'<div class="hint">등록된 '+(d?"부채가":"자산이")+' 없어요.</div>');
+      h+='<div class="stt" style="margin-top:18px">'+(d?"부채":"자산")+'</div>'+(L.length?L.map(function(a){var T=atOf(a.t);return '<div class="cr" data-ac="'+a.id+'">'+'<span class="ci s" style="background:'+T.c+'">'+(ICO[T.k]||ICO.etc)+'</span><div class="cn"><b>'+esc(a.n)+'</b></div><b class="cv">'+won(balOf(a))+'</b></div>'}).join(""):'<div class="hint">등록된 '+(d?"부채가":"자산이")+' 없어요.</div>');
     });
     $("assetView").innerHTML=h;
   }
