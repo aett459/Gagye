@@ -233,8 +233,8 @@ html:has(#dlg[open]),body:has(#dlg[open]){overflow:hidden;overscroll-behavior:no
 .sbar .ra button{width:36px;height:36px;padding:0;display:grid;place-items:center}
 .sbar .ra svg{display:block}
 .hd{display:flex;align-items:center;justify-content:center;width:40px;height:34px;margin:-6px -8px -6px 0;font-size:20px;color:var(--sub);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}.mv{display:flex;gap:4px}.mv button{border:0;background:var(--line);color:var(--ink);width:32px;height:30px;border-radius:8px;font-size:12px;cursor:pointer;padding:0}
-#to{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:0 16px;height:44px;display:none;align-items:center;gap:14px;font-size:14px;white-space:nowrap;z-index:99;max-width:calc(100% - 28px)}
-#to.on{display:flex}#to button{border:0;background:none;color:var(--pt);font-weight:700;font-size:14px;cursor:pointer;padding:0}
+#to{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:0 16px;height:44px;display:none;align-items:center;justify-content:center;text-align:center;gap:14px;font-size:14px;white-space:nowrap;z-index:99;max-width:calc(100% - 28px)}
+#to.on{display:flex}#to button{border:0;background:none;color:var(--y);font-weight:700;font-size:14px;cursor:pointer;padding:0}
 main{padding:8px 0 220px}
 main>section{padding:0 37px}
 .ti{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:40px 24px 14px;margin:0 -37px}
@@ -351,7 +351,7 @@ main>section{padding:0 37px}
 
 <dialog id="adlg"><div class="menu" id="aMenu"><button id="aEdit">수정</button><button id="aDel" style="color:var(--red)">삭제</button><button id="aCl" style="background:none;text-align:center;color:var(--sub)">닫기</button></div><div id="aConf" hidden><div class="msg">삭제할까요?</div><div class="go"><button id="aNo">취소</button><button id="aYes" style="background:var(--red);color:#fff">삭제</button></div></div></dialog>
 
-<dialog id="udlg"><div class="msg" id="uMsg" style="font-size:15px;line-height:1.5;padding:6px 2px 12px;white-space:pre-line"></div><textarea id="uTx" hidden style="width:100%;height:120px;border:0;border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:10px;margin-bottom:10px"></textarea><div class="go"><button id="uNo">취소</button><button class="ok" id="uOk">확인</button></div></dialog>
+<dialog id="udlg"><div class="msg" id="uMsg" style="text-align:center;font-size:15px;line-height:1.5;padding:6px 2px 12px;white-space:pre-line"></div><textarea id="uTx" hidden style="width:100%;height:120px;border:0;border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:10px;margin-bottom:10px"></textarea><div class="go"><button id="uNo">취소</button><button class="ok" id="uOk">확인</button></div></dialog>
 <div id="to"></div><input type="file" id="fi" accept="application/json,.json" hidden>
 <script>
 var tT;function toast(m,undo){var t=document.getElementById("to");t.textContent=m;if(undo){var b=document.createElement("button");b.textContent="실행 취소";b.onclick=function(){t.className="";undo()};t.appendChild(b)}t.className="on";clearTimeout(tT);tT=setTimeout(function(){t.className=""},5000)}
@@ -393,7 +393,7 @@ document.getElementById("uOk").onclick=function(){var cb=uCb,t=document.getEleme
 (function(){
 var KEY="gagyebu:v1",OPEN="gagyebu:open",ACC="gagyebu:acc";
 function catIco(k){function w(b){return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+b+'</svg>'}
-if(String(k).indexOf("취미")>=0)return w('<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2" fill="#b4a3e6"/>');
+if(String(k).indexOf("취미")>=0)return w('<path d="M6 20V11a6 6 0 0 1 12 0v9l-3-2-3 2-3-2z"/><path d="M10 11h.01M14 11h.01"/>');
 var M=[["식비",'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3v11"/>'],["교통",'<rect x="5" y="4" width="14" height="13" rx="2"/><path d="M5 12h14M8 20v-3M16 20v-3"/>'],["월세",'<path d="M4 11l8-7 8 7M6 10v10h12V10"/>'],["생활비",'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'],["고정",'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>'],["보험",'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'],["쇼핑",'<path d="M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0"/>'],["의료",'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'],["월급",'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/>'],["용돈",'<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7V6a2 2 0 0 1 2-2h11M16 13.5h.01"/>'],["부수입",'<path d="M4 17l6-6 4 4 6-7M15 8h5v5"/>'],["기타",'<path d="M6 12h.01M12 12h.01M18 12h.01"/>']];
 for(var i=0;i<M.length;i++)if(String(k).indexOf(M[i][0])>=0)return w(M[i][1]);
 return w('<circle cx="12" cy="12" r="2.5" fill="currentColor"/>')}
@@ -428,6 +428,8 @@ function migCats(){var oc=CATS,kc={};
 var MK="gagyebu:mig3";
 if(sc0&&ld(MK)!=="1")migCats();
 sv(MK,"1");
+function fixCol(){var o=COL["취미"];if(!o||o==="#c8a45c"||o==="#FFBC00"||o==="#ffbc00"){COL["취미"]="#b4a3e6";return true}return false}
+if(fixCol()){try{saveCats()}catch(e){}}
 var SNAP=null;function snap(){SNAP=JSON.stringify({o:open0,a:acc,t:tx,c:CATS,l:COL,r:rep})}
 function persistAll(){persist();sv(ACC,JSON.stringify(acc));sv(OPEN,String(open0));saveCats();saveRep()}
 function restore(){if(!SNAP)return;var j=JSON.parse(SNAP);open0=j.o;acc=j.a;tx=j.t;CATS=j.c;COL=j.l;rep=j.r;persistAll();render()}
@@ -627,7 +629,7 @@ $("fi").addEventListener("change",function(e){var f=e.target.files[0];e.target.v
   var n=j.tx.filter(function(t){return t&&t.date&&t.amount}).length;
   uConfirm("현재 데이터를 백업 파일 내용으로 바꿀까요?\n(내역 "+n+"건)",function(){snap();
     tx=j.tx.filter(function(t){return t&&t.date&&t.amount});acc=Array.isArray(j.acc)?j.acc:[];rep=Array.isArray(j.rep)?j.rep:[];open0=+j.open||0;
-    if(j.cats&&j.cats.expense&&j.cats.income&&j.col){CATS=j.cats;COL=j.col;if(CATS.expense.some(function(c){return RENM[c]!=null}))migCats()}
+    if(j.cats&&j.cats.expense&&j.cats.income&&j.col){CATS=j.cats;COL=j.col;if(CATS.expense.some(function(c){return RENM[c]!=null}))migCats();fixCol()}
     persistAll();render();done("가져왔어요")})};r.readAsText(f)});
 function rx(x){return x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
 function take(t,n){var re=new RegExp("(^|\\s)"+rx(n)+"(?=\\s|$)");return re.test(t)?t.replace(re," "):null}
