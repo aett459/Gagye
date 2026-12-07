@@ -193,6 +193,10 @@ body:not([data-view="home"]) .quick{display:none}
 #date::-webkit-date-and-time-value{text-align:left;margin:0;padding:0;min-height:44px;line-height:44px}
 #date::-webkit-datetime-edit{padding:0;line-height:44px}
 html:has(#dlg[open]),body:has(#dlg[open]){overflow:hidden;overscroll-behavior:none}
+/* 입력창(자산·반복·분류·확인창)이 키보드에 밀리지 않게 고정 */
+html:has(#acdlg[open]),body:has(#acdlg[open]),html:has(#rdlg[open]),body:has(#rdlg[open]),html:has(#cdlg[open]),body:has(#cdlg[open]),html:has(#udlg[open]),body:has(#udlg[open]){overflow:hidden;overscroll-behavior:none}
+#acdlg,#rdlg,#cdlg{position:fixed;overflow-y:auto;overscroll-behavior:contain;max-height:calc(var(--vvh,100dvh) - 72px)}
+#acdlg,#rdlg,#cdlg,#udlg{touch-action:manipulation}
 #dlg{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden}
 /* 키패드 연타 시 확대 방지 */
 #dlg,#dlg button,#kp,#kp button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -859,6 +863,36 @@ render();
     visualViewport.addEventListener("scroll",pin);
   }
   window.addEventListener("scroll",pin,{passive:true});
+})();
+
+/* 다른 입력창(잔액·반복·분류 이름 등)도 키보드가 올라와도 창이 밀리지 않게 고정 */
+(function(){
+  var ids=["acdlg","rdlg","cdlg","udlg"];
+  function openD(){for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.open)return e}return null}
+  function isField(el){return el&&(el.tagName==="TEXTAREA"||(el.tagName==="INPUT"&&/^(text|number|tel|search|)$/.test(el.type)))}
+  function vv(){var h=window.visualViewport?visualViewport.height:window.innerHeight;document.documentElement.style.setProperty("--vvh",h+"px")}
+  function pin(){
+    vv();
+    var d=openD();if(!d)return;
+    if(!d.contains(document.activeElement))return;
+    window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;
+  }
+  ids.forEach(function(id){
+    var d=document.getElementById(id);if(!d)return;
+    d.addEventListener("touchend",function(e){
+      var t=e.target;
+      if(!isField(t)||document.activeElement===t)return;
+      e.preventDefault();
+      t.focus({preventScroll:true});pin();
+    },{passive:false});
+    d.addEventListener("focusin",function(){[0,30,80,150,300,500,800].forEach(function(t){setTimeout(pin,t)})});
+  });
+  if(window.visualViewport){
+    visualViewport.addEventListener("resize",pin);
+    visualViewport.addEventListener("scroll",pin);
+  }
+  window.addEventListener("scroll",pin,{passive:true});
+  vv();
 })();
 })();
 </script>
