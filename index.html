@@ -865,6 +865,23 @@ render();
   window.addEventListener("scroll",pin,{passive:true});
 })();
 
+/* 내용 입력 시 키보드·iOS 도구막대(▲▼✓)에 가리지 않게 목록을 위로 스크롤 */
+(function(){
+  var m=$("memo"),ef=document.querySelector("#dlg .ef"),BAR=64;
+  if(!m||!ef)return;
+  function lift(){
+    if(document.activeElement!==m){ef.style.paddingBottom="";return}
+    var vv=window.visualViewport,vh=vv?vv.height:window.innerHeight;
+    var kb=Math.max(0,window.innerHeight-vh);
+    ef.style.paddingBottom=(kb+BAR+14)+"px";
+    var r=m.getBoundingClientRect(),limit=vh-BAR-12;
+    if(r.bottom>limit)ef.scrollTop+=r.bottom-limit;
+  }
+  m.addEventListener("focus",function(){[0,60,150,300,500,800].forEach(function(t){setTimeout(lift,t)})});
+  m.addEventListener("blur",function(){ef.style.paddingBottom=""});
+  if(window.visualViewport)visualViewport.addEventListener("resize",lift);
+})();
+
 /* 다른 입력창(잔액·반복·분류 이름 등)도 키보드가 올라와도 창이 밀리지 않게 고정 */
 (function(){
   var ids=["acdlg","rdlg","cdlg","udlg"];
