@@ -132,7 +132,7 @@ body:not([data-view="home"]) .quick{display:none}
 .dh .wb.su{color:var(--red)}.dh .wb.sa{color:var(--inc)}
 .dh>.dt{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lr{display:grid;grid-template-columns:58px minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:6px 20px;border-top:1px solid var(--line)}
-.lr,.item[data-tid]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lr,.item[data-tid],.rec[data-tid]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.rec[data-tid]{cursor:pointer}
 .lc{font-size:11px;color:var(--sub)}
 .lt{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .la{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -335,7 +335,7 @@ main>section{padding:0 37px}
     <div class="er" data-r="acc"><span class="el">자산</span><div class="ev" id="vAcc"></div></div>
     <div class="er" data-r="debt"><span class="el">부채</span><div class="ev" id="vDebt"></div></div>
     <div class="er"><span class="el">내용</span><input id="memo" class="ev" type="text" autocomplete="off" maxlength="40" placeholder="예: 점심, 지하철"></div>
-    <div class="er" id="rNote" style="align-items:flex-start;padding-top:16px;min-height:84px;cursor:text"><span class="el" style="line-height:24px">메모</span><textarea id="note" class="ev" rows="2" maxlength="300" placeholder="메모를 남겨보세요" style="height:auto;min-height:52px;display:block;padding:0;resize:none;line-height:24px;font-family:inherit;overflow-y:auto"></textarea></div>
+    <div class="er" id="rNote" style="align-items:flex-start;padding:17px 0;min-height:58px;cursor:text"><span class="el" style="line-height:24px">메모</span><textarea id="note" class="ev" rows="1" maxlength="300" placeholder="메모를 남겨보세요" style="height:24px;min-height:24px;max-height:120px;display:block;padding:0;resize:none;line-height:24px;font-family:inherit;overflow-y:auto"></textarea></div>
   </div><button id="dDel" type="button" hidden style="display:block;width:100%;margin-top:12px;background:var(--surface);border:0;border-radius:16px;padding:15px 0;color:var(--red);font:inherit;font-size:16px;cursor:pointer">이 내역 삭제</button></div>
   <select id="cat" hidden></select><select id="acSel" hidden></select><select id="dSel" hidden></select>
   <div id="pnl"><div id="kp"><button type="button" data-k="+" class="o">+</button><button type="button" data-k="-" class="o">−</button><button type="button" data-k="×" class="o">×</button><button type="button" data-k="÷" class="o">÷</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="=" class="o">=</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="." class="o">.</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="b" class="o">⌫</button><button type="button" data-k="00">00</button><button type="button" data-k="0">0</button><button type="button" data-k="000">000</button><button type="button" data-k="ok" class="k">확인</button></div><div id="cp"></div><div id="ap"></div><div id="dp"></div></div>
@@ -472,7 +472,7 @@ function render(){
 
 
 
-  var rc=m.slice(0,7).map(function(t){return '<div class="rec"><i class="dot" style="background:'+(COL[t.cat]||"#98a1ab")+'"></i><span class="sm" style="margin-right:4px">'+t.date.slice(5).replace("-","/")+'</span><span class="nm">'+esc(t.memo||t.cat)+'</span><span class="a'+(t.type==="income"?" i":"")+'">'+(t.type==="income"?"+":"−")+won(t.amount)+"</span></div>"}).join("");
+  var rc=m.slice(0,7).map(function(t){return '<div class="rec" data-tid="'+t.id+'"><i class="dot" style="background:'+(COL[t.cat]||"#98a1ab")+'"></i><span class="sm" style="margin-right:4px">'+t.date.slice(5).replace("-","/")+'</span><span class="nm">'+esc(t.memo||t.cat)+'</span><span class="a'+(t.type==="income"?" i":"")+'">'+(t.type==="income"?"+":"−")+won(t.amount)+"</span></div>"}).join("");
   $("recent").innerHTML=rc||'<div class="hint">아직 내역이 없어요. 아래에 "오늘 커피 4500원"처럼 적어 보세요.</div>';
 
   if(view==="list"){
@@ -574,7 +574,7 @@ $("sqx").addEventListener("click",function(){var s=$("sq");s.value="";$("sbx").c
 function fillCats(){var t=document.querySelector('input[name=type]:checked').value;$("cat").innerHTML=CATS[t].map(function(c){return"<option>"+c+"</option>"}).join("")}
 document.querySelectorAll("input[name=type]").forEach(function(r){r.addEventListener("change",function(){fillCats();$("cat").selectedIndex=-1;sync()})});
 function add(o){snap();tx.push({id:Date.now(),date:o.date,type:o.type,amount:o.amount,cat:o.cat,memo:o.memo,note:o.note||"",acc:o.acc||0,debt:o.debt||0});persist();var p=o.date.split("-");cur=new Date(+p[0],+p[1]-1,1);render();done("추가했어요")}
-$("open").onclick=function(){editId=null;ex="";fillAcSel(lastAc||(acc[0]&&acc[0].id)||0);fillDSel(0);document.querySelector("input[name=type][value=expense]").checked=true;$("memo").value="";$("note").value="";$("dDel").hidden=true;$("date").value=(view==="cal"?sel:todayS);fillCats();$("cat").selectedIndex=-1;sync();setP("pad");$("dlg").showModal()};
+$("open").onclick=function(){editId=null;ex="";fillAcSel(lastAc||(acc[0]&&acc[0].id)||0);fillDSel(0);document.querySelector("input[name=type][value=expense]").checked=true;$("memo").value="";$("note").value="";$("dDel").hidden=true;$("date").value=(view==="cal"?sel:todayS);fillCats();$("cat").selectedIndex=-1;sync();setP("pad");$("dlg").showModal();fitNote()};
 $("cancel").onclick=function(){$("dlg").close()};
 var ex="",lastAc=0;
 function grid(title,cells){var n=(4-cells.length%4)%4;return '<div class="gh"><span>'+title+'</span><button type="button" data-x="1" aria-label="닫기">✕</button></div><div class="gg">'+cells.join("")+new Array(n+1).join('<span class="gc"></span>')+'</div>'}
@@ -667,11 +667,13 @@ $("bulk").onclick=function(){var v=$("it").value;if(!v.trim()){toast("적은 내
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){render()});
 var editId=null,lpT=null,lpX=0,lpY=0,lpId=null;
 function showA(c){$("aMenu").hidden=c;$("aConf").hidden=!c;$("adlg").showModal();try{var ae=document.activeElement;if(ae&&ae.blur)ae.blur();var sl=window.getSelection();if(sl)sl.removeAllRanges();setTimeout(function(){var s2=window.getSelection();if(s2)s2.removeAllRanges()},0)}catch(e){}}
-function startEdit(t){editId=t.id;fillAcSel(t.acc);fillDSel(t.debt);document.querySelector('input[name=type][value='+t.type+']').checked=true;fillCats();$("cat").value=t.cat;ex=String(t.amount);$("date").value=t.date;$("memo").value=t.memo||"";$("note").value=t.note||"";$("dDel").hidden=false;sync();setP("");$("dlg").showModal()}
+function fitNote(){var n=$("note");n.style.height="24px";n.style.height=Math.min(Math.max(n.scrollHeight,24),120)+"px"}
+$("note").addEventListener("input",fitNote);
+function startEdit(t){editId=t.id;fillAcSel(t.acc);fillDSel(t.debt);document.querySelector('input[name=type][value='+t.type+']').checked=true;fillCats();$("cat").value=t.cat;ex=String(t.amount);$("date").value=t.date;$("memo").value=t.memo||"";$("note").value=t.note||"";$("dDel").hidden=false;sync();setP("");$("dlg").showModal();fitNote()}
 $("dlg").addEventListener("close",function(){editId=null});
 function lpClear(){if(lpT){clearTimeout(lpT);lpT=null}}
-document.addEventListener("click",function(e){var r=e.target.closest(".lr[data-tid],.item[data-tid]");if(!r)return;lpId=r.getAttribute("data-tid");var t=tx.filter(function(x){return String(x.id)===lpId})[0];if(t)startEdit(t)});
-document.addEventListener("contextmenu",function(e){if(e.target.closest(".lr,.item[data-tid]"))e.preventDefault()});
+document.addEventListener("click",function(e){var r=e.target.closest(".lr[data-tid],.item[data-tid],.rec[data-tid]");if(!r)return;lpId=r.getAttribute("data-tid");var t=tx.filter(function(x){return String(x.id)===lpId})[0];if(t)startEdit(t)});
+document.addEventListener("contextmenu",function(e){if(e.target.closest(".lr,.item[data-tid],.rec[data-tid]"))e.preventDefault()});
 $("aCl").onclick=function(){$("adlg").close()};
 $("dDel").onclick=function(){var id=editId;if(id===null)return;uConfirm("이 내역을 삭제할까요?",function(){snap();tx=tx.filter(function(x){return x.id!==id});persist();$("dlg").close();render();done("삭제했어요")})};
 $("rNote").addEventListener("click",function(e){if(e.target!==$("note"))$("note").focus()});
