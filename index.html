@@ -472,7 +472,7 @@ function render(){
 
 
 
-  var rc=m.slice(0,7).map(function(t){return '<div class="rec" data-tid="'+t.id+'"><i class="dot" style="background:'+(COL[t.cat]||"#98a1ab")+'"></i><span class="sm" style="margin-right:4px">'+t.date.slice(5).replace("-","/")+'</span><span class="nm">'+esc(t.memo||t.cat)+'</span><span class="a'+(t.type==="income"?" i":"")+'">'+(t.type==="income"?"+":"−")+won(t.amount)+"</span></div>"}).join("");
+  var rc=m.slice(0,7).map(function(t){return '<div class="rec"><i class="dot" style="background:'+(COL[t.cat]||"#98a1ab")+'"></i><span class="sm" style="margin-right:4px">'+t.date.slice(5).replace("-","/")+'</span><span class="nm">'+esc(t.memo||t.cat)+'</span><span class="a'+(t.type==="income"?" i":"")+'">'+(t.type==="income"?"+":"−")+won(t.amount)+"</span></div>"}).join("");
   $("recent").innerHTML=rc||'<div class="hint">아직 내역이 없어요. 아래에 "오늘 커피 4500원"처럼 적어 보세요.</div>';
 
   if(view==="list"){
@@ -670,8 +670,8 @@ function showA(c){$("aMenu").hidden=c;$("aConf").hidden=!c;$("adlg").showModal()
 function startEdit(t){editId=t.id;fillAcSel(t.acc);fillDSel(t.debt);document.querySelector('input[name=type][value='+t.type+']').checked=true;fillCats();$("cat").value=t.cat;ex=String(t.amount);$("date").value=t.date;$("memo").value=t.memo||"";$("note").value=t.note||"";$("dDel").hidden=false;sync();setP("");$("dlg").showModal()}
 $("dlg").addEventListener("close",function(){editId=null});
 function lpClear(){if(lpT){clearTimeout(lpT);lpT=null}}
-document.addEventListener("click",function(e){var r=e.target.closest(".lr[data-tid],.item[data-tid],.rec[data-tid]");if(!r)return;lpId=r.getAttribute("data-tid");var t=tx.filter(function(x){return String(x.id)===lpId})[0];if(t)startEdit(t)});
-document.addEventListener("contextmenu",function(e){if(e.target.closest(".lr,.item[data-tid],.rec[data-tid]"))e.preventDefault()});
+document.addEventListener("click",function(e){var r=e.target.closest(".lr[data-tid],.item[data-tid]");if(!r)return;lpId=r.getAttribute("data-tid");var t=tx.filter(function(x){return String(x.id)===lpId})[0];if(t)startEdit(t)});
+document.addEventListener("contextmenu",function(e){if(e.target.closest(".lr,.item[data-tid]"))e.preventDefault()});
 $("aCl").onclick=function(){$("adlg").close()};
 $("dDel").onclick=function(){var id=editId;if(id===null)return;uConfirm("이 내역을 삭제할까요?",function(){snap();tx=tx.filter(function(x){return x.id!==id});persist();$("dlg").close();render();done("삭제했어요")})};
 $("rNote").addEventListener("click",function(e){if(e.target!==$("note"))$("note").focus()});
