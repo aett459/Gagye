@@ -335,7 +335,8 @@ main>section{padding:0 37px}
     <div class="er" data-r="acc"><span class="el">자산</span><div class="ev" id="vAcc"></div></div>
     <div class="er" data-r="debt"><span class="el">부채</span><div class="ev" id="vDebt"></div></div>
     <div class="er"><span class="el">내용</span><input id="memo" class="ev" type="text" autocomplete="off" maxlength="40" placeholder="예: 점심, 지하철"></div>
-  </div></div>
+    <div class="er" id="rNote" style="align-items:flex-start;padding-top:16px;min-height:84px;cursor:text"><span class="el" style="line-height:24px">메모</span><textarea id="note" class="ev" rows="2" maxlength="300" placeholder="메모를 남겨보세요" style="height:auto;min-height:52px;display:block;padding:0;resize:none;line-height:24px;font-family:inherit;overflow-y:auto"></textarea></div>
+  </div><button id="dDel" type="button" hidden style="display:block;width:100%;margin-top:12px;background:var(--surface);border:0;border-radius:16px;padding:15px 0;color:var(--red);font:inherit;font-size:16px;cursor:pointer">이 내역 삭제</button></div>
   <select id="cat" hidden></select><select id="acSel" hidden></select><select id="dSel" hidden></select>
   <div id="pnl"><div id="kp"><button type="button" data-k="+" class="o">+</button><button type="button" data-k="-" class="o">−</button><button type="button" data-k="×" class="o">×</button><button type="button" data-k="÷" class="o">÷</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="=" class="o">=</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="." class="o">.</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="b" class="o">⌫</button><button type="button" data-k="00">00</button><button type="button" data-k="0">0</button><button type="button" data-k="000">000</button><button type="button" data-k="ok" class="k">확인</button></div><div id="cp"></div><div id="ap"></div><div id="dp"></div></div>
 </dialog>
@@ -572,8 +573,8 @@ $("sq").addEventListener("input",function(){$("sbx").classList.toggle("has",!!th
 $("sqx").addEventListener("click",function(){var s=$("sq");s.value="";$("sbx").classList.remove("has");render();s.focus()});
 function fillCats(){var t=document.querySelector('input[name=type]:checked').value;$("cat").innerHTML=CATS[t].map(function(c){return"<option>"+c+"</option>"}).join("")}
 document.querySelectorAll("input[name=type]").forEach(function(r){r.addEventListener("change",function(){fillCats();$("cat").selectedIndex=-1;sync()})});
-function add(o){snap();tx.push({id:Date.now(),date:o.date,type:o.type,amount:o.amount,cat:o.cat,memo:o.memo,acc:o.acc||0,debt:o.debt||0});persist();var p=o.date.split("-");cur=new Date(+p[0],+p[1]-1,1);render();done("추가했어요")}
-$("open").onclick=function(){editId=null;ex="";fillAcSel(lastAc||(acc[0]&&acc[0].id)||0);fillDSel(0);document.querySelector("input[name=type][value=expense]").checked=true;$("memo").value="";$("date").value=(view==="cal"?sel:todayS);fillCats();$("cat").selectedIndex=-1;sync();setP("pad");$("dlg").showModal()};
+function add(o){snap();tx.push({id:Date.now(),date:o.date,type:o.type,amount:o.amount,cat:o.cat,memo:o.memo,note:o.note||"",acc:o.acc||0,debt:o.debt||0});persist();var p=o.date.split("-");cur=new Date(+p[0],+p[1]-1,1);render();done("추가했어요")}
+$("open").onclick=function(){editId=null;ex="";fillAcSel(lastAc||(acc[0]&&acc[0].id)||0);fillDSel(0);document.querySelector("input[name=type][value=expense]").checked=true;$("memo").value="";$("note").value="";$("dDel").hidden=true;$("date").value=(view==="cal"?sel:todayS);fillCats();$("cat").selectedIndex=-1;sync();setP("pad");$("dlg").showModal()};
 $("cancel").onclick=function(){$("dlg").close()};
 var ex="",lastAc=0;
 function grid(title,cells){var n=(4-cells.length%4)%4;return '<div class="gh"><span>'+title+'</span><button type="button" data-x="1" aria-label="닫기">✕</button></div><div class="gg">'+cells.join("")+new Array(n+1).join('<span class="gc"></span>')+'</div>'}
@@ -589,7 +590,7 @@ function key(k){var L=ex.slice(-1),OP=/[+\-×÷]/;
   else{if(ex.length>22)return;ex=(ex+k).replace(/(^|[+\-×÷])0+(?=\d)/g,"$1")}
   if(ex)$("rAmt").classList.remove("err");sync()}
 function sync(){var t=document.querySelector("input[name=type]:checked").value,c=$("cat").value,sa=$("acSel"),o=sa.options[sa.selectedIndex];
-  $("ttl").textContent=t==="income"?"수입":"지출";$("amt").value=fmtEx(ex);
+  $("ttl").textContent=editId!==null?"수정":(t==="income"?"수입":"지출");$("amt").value=fmtEx(ex);
   $("vCat").innerHTML=c?'<i class="vd" style="background:'+(COL[c]||"#98a1ab")+'"></i>'+esc(c):'<span class="ph">선택</span>';
   $("vAcc").innerHTML=o&&o.value!=="0"?esc(o.textContent):'<span class="ph">선택 안 함</span>';
     $("cp").innerHTML=grid("분류",CATS[t].map(function(x){return '<button type="button" class="gc'+(x===c?" on":"")+'" data-c="'+x+'">'+x+'</button>'}));
@@ -606,8 +607,8 @@ $("memo").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDe
 $("save").onclick=function(){evalEx();var a=parseInt(ex,10)||0;
   if(!a){setP("pad");$("rAmt").classList.add("err");sync();return}
   if(!$("cat").value){setP("cat");return}
-  var o={date:$("date").value||todayS,type:document.querySelector('input[name=type]:checked').value,amount:a,cat:$("cat").value,memo:$("memo").value.trim(),acc:+$("acSel").value||0};o.debt=o.type==="expense"?(+$("dSel").value||0):0;
-  if(editId!==null){snap();tx.forEach(function(t){if(t.id===editId){t.date=o.date;t.type=o.type;t.amount=o.amount;t.cat=o.cat;t.memo=o.memo;t.acc=o.acc;t.debt=o.debt}});editId=null;persist();var p=o.date.split("-");cur=new Date(+p[0],+p[1]-1,1);render();done("수정했어요")}else add(o);
+  var o={date:$("date").value||todayS,type:document.querySelector('input[name=type]:checked').value,amount:a,cat:$("cat").value,memo:$("memo").value.trim(),note:$("note").value.trim(),acc:+$("acSel").value||0};o.debt=o.type==="expense"?(+$("dSel").value||0):0;
+  if(editId!==null){snap();tx.forEach(function(t){if(t.id===editId){t.date=o.date;t.type=o.type;t.amount=o.amount;t.cat=o.cat;t.memo=o.memo;t.note=o.note;t.acc=o.acc;t.debt=o.debt}});editId=null;persist();var p=o.date.split("-");cur=new Date(+p[0],+p[1]-1,1);render();done("수정했어요")}else add(o);
   $("dlg").close()};
 function guess(s,inc){
   if(inc)return/월급/.test(s)?"월급":/용돈/.test(s)?"용돈":/부수입|알바/.test(s)?"부수입":"기타";
@@ -666,12 +667,15 @@ $("bulk").onclick=function(){var v=$("it").value;if(!v.trim()){toast("적은 내
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){render()});
 var editId=null,lpT=null,lpX=0,lpY=0,lpId=null;
 function showA(c){$("aMenu").hidden=c;$("aConf").hidden=!c;$("adlg").showModal();try{var ae=document.activeElement;if(ae&&ae.blur)ae.blur();var sl=window.getSelection();if(sl)sl.removeAllRanges();setTimeout(function(){var s2=window.getSelection();if(s2)s2.removeAllRanges()},0)}catch(e){}}
-function startEdit(t){editId=t.id;fillAcSel(t.acc);fillDSel(t.debt);document.querySelector('input[name=type][value='+t.type+']').checked=true;fillCats();$("cat").value=t.cat;ex=String(t.amount);$("date").value=t.date;$("memo").value=t.memo||"";sync();setP("");$("dlg").showModal()}
+function startEdit(t){editId=t.id;fillAcSel(t.acc);fillDSel(t.debt);document.querySelector('input[name=type][value='+t.type+']').checked=true;fillCats();$("cat").value=t.cat;ex=String(t.amount);$("date").value=t.date;$("memo").value=t.memo||"";$("note").value=t.note||"";$("dDel").hidden=false;sync();setP("");$("dlg").showModal()}
 $("dlg").addEventListener("close",function(){editId=null});
 function lpClear(){if(lpT){clearTimeout(lpT);lpT=null}}
-document.addEventListener("click",function(e){var r=e.target.closest(".lr[data-tid],.item[data-tid]");if(!r)return;lpId=r.getAttribute("data-tid");showA(false)});
+document.addEventListener("click",function(e){var r=e.target.closest(".lr[data-tid],.item[data-tid]");if(!r)return;lpId=r.getAttribute("data-tid");var t=tx.filter(function(x){return String(x.id)===lpId})[0];if(t)startEdit(t)});
 document.addEventListener("contextmenu",function(e){if(e.target.closest(".lr,.item[data-tid]"))e.preventDefault()});
 $("aCl").onclick=function(){$("adlg").close()};
+$("dDel").onclick=function(){var id=editId;if(id===null)return;uConfirm("이 내역을 삭제할까요?",function(){snap();tx=tx.filter(function(x){return x.id!==id});persist();$("dlg").close();render();done("삭제했어요")})};
+$("rNote").addEventListener("click",function(e){if(e.target!==$("note"))$("note").focus()});
+$("note").addEventListener("focus",function(){setP("")});
 $("aDel").onclick=function(){$("aMenu").hidden=true;$("aConf").hidden=false};
 $("aNo").onclick=function(){$("adlg").close()};
 $("aYes").onclick=function(){$("adlg").close();if(!lpId)return;snap();tx=tx.filter(function(x){return String(x.id)!==lpId});persist();render();done("삭제했어요")};
@@ -811,7 +815,7 @@ render();
   swipeBack($("dlg"),function(){return $("dlg").open},function(){$("dlg").close()});
   (function(){
     var el=$("dlg"),sy=0,sx=0,dy=0,t0=0,track=false,drag=false,snap0="";
-    function sig(){var r=document.querySelector("input[name=type]:checked");return[r&&r.value,$("cat").value,ex,$("date").value,$("memo").value,$("acSel").value].join("|")}
+    function sig(){var r=document.querySelector("input[name=type]:checked");return[r&&r.value,$("cat").value,ex,$("date").value,$("memo").value,$("note").value,$("acSel").value].join("|")}
     function dirty(){return sig()!==snap0}
     new MutationObserver(function(){if(el.open)snap0=sig()}).observe(el,{attributes:true,attributeFilter:["open"]});
     function reset(anim){el.style.transition=anim?"transform .22s ease, opacity .22s ease":"";el.style.transform="";el.style.opacity=""}
@@ -850,14 +854,16 @@ render();
 
 /* 내용 입력 시 iOS가 화면을 밀어올리지 않게 고정 */
 (function(){
-  var m=$("memo"),d=$("dlg");
-  function pin(){if(document.activeElement!==m)return;window.scrollTo(0,0);d.scrollTop=0;document.documentElement.scrollTop=0;document.body.scrollTop=0}
+  var m=$("memo"),d=$("dlg"),FL=[$("memo"),$("note")];
+  function pin(){if(FL.indexOf(document.activeElement)<0)return;window.scrollTo(0,0);d.scrollTop=0;document.documentElement.scrollTop=0;document.body.scrollTop=0}
+  FL.forEach(function(m){
   m.addEventListener("touchend",function(e){
     if(document.activeElement===m)return;
     e.preventDefault();
     m.focus({preventScroll:true});pin();
   },{passive:false});
   m.addEventListener("focus",function(){[0,30,80,150,300,500,800].forEach(function(t){setTimeout(pin,t)})});
+  });
   if(window.visualViewport){
     visualViewport.addEventListener("resize",pin);
     visualViewport.addEventListener("scroll",pin);
@@ -867,18 +873,21 @@ render();
 
 /* 내용 입력 시 키보드·iOS 도구막대(▲▼✓)에 가리지 않게 목록을 위로 스크롤 */
 (function(){
-  var m=$("memo"),ef=document.querySelector("#dlg .ef"),BAR=64;
-  if(!m||!ef)return;
+  var FL=[$("memo"),$("note")],ef=document.querySelector("#dlg .ef"),BAR=64;
+  if(!ef)return;
   function lift(){
-    if(document.activeElement!==m){ef.style.paddingBottom="";return}
+    var m=document.activeElement;
+    if(FL.indexOf(m)<0){ef.style.paddingBottom="";return}
     var vv=window.visualViewport,vh=vv?vv.height:window.innerHeight;
     var kb=Math.max(0,window.innerHeight-vh);
     ef.style.paddingBottom=(kb+BAR+14)+"px";
     var r=m.getBoundingClientRect(),limit=vh-BAR-12;
     if(r.bottom>limit)ef.scrollTop+=r.bottom-limit;
   }
+  FL.forEach(function(m){
   m.addEventListener("focus",function(){[0,60,150,300,500,800].forEach(function(t){setTimeout(lift,t)})});
-  m.addEventListener("blur",function(){ef.style.paddingBottom=""});
+  m.addEventListener("blur",function(){setTimeout(lift,50)});
+  });
   if(window.visualViewport)visualViewport.addEventListener("resize",lift);
 })();
 
