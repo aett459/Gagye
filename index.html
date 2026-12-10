@@ -934,7 +934,7 @@ render();
     var vv=window.visualViewport,vh=vv?vv.height:window.innerHeight;
     var kb=Math.max(0,window.innerHeight-vh);
     ef.style.paddingBottom=(kb+BAR+14)+"px";
-    var r=m.getBoundingClientRect(),limit=vh-BAR-12;
+    var r=m.getBoundingClientRect(),limit=vh-4; /* 키보드에 실제로 가릴 때만 올림 */
     if(r.bottom>limit)ef.scrollTop+=r.bottom-limit;
   }
   FL.forEach(function(m){
