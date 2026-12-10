@@ -276,6 +276,16 @@ main>section{padding:0 37px}
 .big{height:48px;width:100%;border:0;border-radius:12px;background:var(--y);color:#1c1c1e;font-size:15px;font-weight:700;cursor:pointer}
 .big.o{background:var(--surface);border:1px solid color-mix(in srgb,var(--ink) 15%,var(--surface));color:var(--ink)}
 .ln{display:flex;gap:8px}.ln>*{flex:1;min-width:0}
+
+/* 작은 화면에서도 숫자 패드가 잘리지 않게 */
+#dlg .eh,#dlg .et,#pnl{flex:none}
+#dlg .et{margin:8px 14px}
+#dlg .et label{padding:8px 0}
+#dlg .er{min-height:clamp(44px,5.6dvh,58px)}
+#dlg #rNote{padding:clamp(10px,1.4dvh,17px) 0!important;min-height:clamp(44px,5.6dvh,58px)!important}
+#dlg[data-p=pad] .ef{flex:0 1 auto;min-height:0}
+#dlg[data-p=pad] #pnl{margin-top:8px}
+#kp button{height:clamp(40px,5.4dvh,48px)}
 </style>
 </head>
 <body>
