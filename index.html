@@ -584,7 +584,8 @@ function syncDebt(){var t=document.querySelector("input[name=type]:checked").val
 function netW(){return acc.reduce(function(s,a){return s+(inNW(a)?(atOf(a.t).d?-balOf(a):balOf(a)):0)},0)}
 function saveAcc(){sv(ACC,JSON.stringify(acc));render();if($("dlg").open){var l=acc[acc.length-1];lastAc=l?l.id:0;fillAcSel(lastAc);fillDSel(+$("dSel").value);sync()}}
 function openAc(a,kd){kd=a?(atOf(a.t).d?1:0):(kd?1:0);editAc=a?a.id:null;$("acType").innerHTML=AT.filter(function(x){return x.d===kd}).map(function(x){return '<option value="'+x.k+'">'+x.n+'</option>'}).join("");$("acName").value=a?a.n:"";$("acType").value=a?atOf(a.t).k:(kd?"loan":"bank");$("acNw").value=a&&a.ex?"2":a&&a.nw===false?"0":"1";$("acBal").value=a?balOf(a).toLocaleString("ko-KR"):"";$("acDel").hidden=!a;$("acdlg").showModal()}
-$("acBal").addEventListener("input",function(){var v=this.value.replace(/[^0-9]/g,"").slice(0,12);this.value=v?Number(v).toLocaleString("ko-KR"):""});
+function fmtMoneyInput(el){var raw=el.value,pos=el.selectionStart==null?raw.length:el.selectionStart;var digitsBefore=raw.slice(0,pos).replace(/[^0-9]/g,"").length;var v=raw.replace(/[^0-9]/g,"").slice(0,12);var out=v?Number(v).toLocaleString("ko-KR"):"";el.value=out;var n=Math.min(digitsBefore,v.length),i=0,c=0;if(n>0){for(;i<out.length;i++){if(/[0-9]/.test(out[i])){c++;if(c===n){i++;break}}}}try{el.setSelectionRange(i,i)}catch(e){}}
+$("acBal").addEventListener("input",function(){fmtMoneyInput(this)});
 $("acCancel").onclick=function(){$("acdlg").close()};
 $("acSave").onclick=function(){var n=$("acName").value.trim(),b=parseInt($("acBal").value.replace(/,/g,""),10)||0;if(!n){uAlert("이름을 입력해 주세요.");return}snap();var o={id:editAc||Date.now(),n:n,t:$("acType").value,b:b,nw:$("acNw").value==="1"};if($("acNw").value==="2")o.ex=true;if(editAc){var old=acc.filter(function(x){return x.id===editAc})[0],e0=0;acc=acc.map(function(x){return x.id===editAc?o:x});e0=eff(editAc);o.b=b-e0}if(editAc)acc=acc.map(function(x){return x.id===editAc?o:x});else acc.push(o);$("acdlg").close();saveAcc();done("저장했어요")};
 $("acDel").onclick=function(){uConfirm("이 계좌를 삭제할까요?",function(){snap();tx.forEach(function(t){if(t.acc===editAc)t.acc=0;if(t.debt===editAc)t.debt=0});persist();acc=acc.filter(function(x){return x.id!==editAc});$("acdlg").close();saveAcc();done("삭제했어요")})};
@@ -805,7 +806,7 @@ var eRep=null;
 function rType(){return document.querySelector("input[name=rt]:checked").value}
 function fillRCat(v){var L=CATS[rType()];$("rCat").innerHTML=L.map(function(c){return '<option>'+esc(c)+'</option>'}).join("");if(L.indexOf(v)>-1)$("rCat").value=v}
 document.querySelectorAll("input[name=rt]").forEach(function(r){r.addEventListener("change",function(){fillRCat();syncRDebt()})});
-$("rpAmt").addEventListener("input",function(){var v=this.value.replace(/[^0-9]/g,"").slice(0,12);this.value=v?Number(v).toLocaleString("ko-KR"):""});
+$("rpAmt").addEventListener("input",function(){fmtMoneyInput(this)});
 function syncRDebt(){$("rDebtL").style.display=(rType()==="expense"&&$("rDebt").options.length>1)?"":"none"}
 function openRep(r){eRep=r?r.id:null;document.querySelector("input[name=rt][value="+(r?r.type:"expense")+"]").checked=true;fillRCat(r&&r.cat);
   $("rMemo").value=r?r.memo:"";$("rpAmt").value=r?r.amount.toLocaleString("ko-KR"):"";
